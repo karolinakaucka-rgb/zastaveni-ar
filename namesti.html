@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Náměstí Dr. E. Beneše · Zastavení AR</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap"><link rel="stylesheet" href="style.css">
+<style>
+html,body{height:100%}body{overflow:hidden}
+#uvod{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto}
+#uvod main{max-width:640px}
+#uvod img{width:140px;float:right;margin:0 0 10px 16px;border:1px solid var(--line)}
+#ar{position:fixed;inset:0}
+#popis{position:fixed;left:12px;right:12px;bottom:14px;z-index:5;background:rgba(246,245,241,.92);border-radius:6px;padding:10px 14px;font-size:15px;display:none}
+#zpet{position:fixed;top:12px;left:12px;z-index:6;display:none;min-height:44px}
+</style></head><body>
+<div id="uvod"><header><a href="./">← Zastavení AR</a></header><main>
+<p class="mut">Obraz na místě · zkušební verze</p>
+<h1>Náměstí Dr. E. Beneše</h1>
+<img src="cedulka.png" alt="Cedulka Zastavení s mnoha přepsanými jmény náměstí">
+<p>Náměstí před radnicí neslo různá jména. Každé z&nbsp;nich mění, jak se na místo díváme. Za nacistické okupace se jmenovalo Adolf-Hitler-Platz, dnes nese jméno prezidenta Edvarda Beneše.</p>
+<p>Klepni na tlačítko, povol fotoaparát a&nbsp;namiř telefon na cedulku. Nad ní se objeví obraz a&nbsp;jména náměstí se v&nbsp;něm budou střídat.</p>
+<p><button id="start" class="btn">Spustit fotoaparát</button></p>
+<p class="mut">Obraz je zatím jen zástupný, později ho nahradí skutečné dílo. Na zkoušku stačí cedulku otevřít na počítači nebo vytisknout: <a href="cedulka.png">cedulka.png</a>.</p>
+</main></div>
+<div id="ar"></div>
+<button id="zpet" class="btn">Zavřít</button>
+<div id="popis">Hledám cedulku… Namiř na ni telefon celou.</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","mindar-image-three":"https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {MindARThree} from 'mindar-image-three';
+const $=i=>document.getElementById(i);
+// Jména náměstí: doplní se po ověření v rešerši
+const JMENA=[['Adolf-Hitler-Platz','1938–1945'],['náměstí Dr. E. Beneše','dnes']];
+const cv=document.createElement('canvas');cv.width=1024;cv.height=768;const g=cv.getContext('2d');
+function paint(t){
+ const n=JMENA.length,k=Math.floor(t/4000)%n,f=Math.min(1,(t%4000)/900);
+ g.fillStyle='#f6f5f1';g.fillRect(0,0,1024,768);
+ const gr=g.createLinearGradient(0,0,0,768);gr.addColorStop(0,'rgba(110,47,107,.20)');gr.addColorStop(1,'rgba(110,47,107,.55)');g.fillStyle=gr;g.fillRect(0,0,1024,768);
+ g.strokeStyle='rgba(110,47,107,.8)';g.lineWidth=6;g.strokeRect(180,330,664,330);g.beginPath();g.moveTo(512,110);g.lineTo(470,330);g.lineTo(554,330);g.closePath();g.stroke();
+ for(let x=220;x<820;x+=90)g.strokeRect(x,400,40,90);
+ const name=(j,a)=>{g.globalAlpha=a;g.fillStyle='#2b2230';g.textAlign='center';g.font='600 64px Georgia,serif';g.fillText(JMENA[j][0],512,230);g.font='40px Georgia,serif';g.fillStyle='#6e2f6b';g.fillText(JMENA[j][1],512,290);g.globalAlpha=1};
+ name((k-1+n)%n,1-f);name(k,f);
+ g.font='26px Georgia,serif';g.fillStyle='#6b6070';g.textAlign='center';g.fillText('zástupný obraz · Zastavení',512,730);
+}
+$('start').addEventListener('click',async()=>{
+ $('start').disabled=true;$('start').textContent='Spouštím…';
+ try{
+  const ar=new MindARThree({container:$('ar'),imageTargetSrc:'cedulka.mind',uiLoading:'no',uiScanning:'no',uiError:'no'});
+  const {renderer,scene,camera}=ar;
+  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+  const obraz=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1.05),new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.95}));
+  obraz.position.set(0,1.15,0);
+  const ram=new THREE.Mesh(new THREE.PlaneGeometry(1.48,1.13),new THREE.MeshBasicMaterial({color:0x2b2230}));ram.position.set(0,1.15,-.01);
+  const a=ar.addAnchor(0);a.group.add(ram);a.group.add(obraz);
+  a.onTargetFound=()=>{$('popis').textContent='Jména náměstí se střídají. Pohni telefonem a obraz zůstane nad cedulkou.'};
+  a.onTargetLost=()=>{$('popis').textContent='Hledám cedulku… Namiř na ni telefon celou.'};
+  await ar.start();
+  $('uvod').style.display='none';$('popis').style.display='block';$('zpet').style.display='inline-flex';
+  $('zpet').onclick=()=>{ar.stop();location.reload()};
+  renderer.setAnimationLoop(t=>{paint(performance.now());tex.needsUpdate=true;renderer.render(scene,camera)});
+ }catch(e){console.error(e);$('start').disabled=false;$('start').textContent='Spustit fotoaparát';alert('Fotoaparát se nepodařilo spustit. Otevři stránku v Safari (iPhone) nebo Chrome (Android) a povol přístup k fotoaparátu.')}
+});
+</script></body></html>
