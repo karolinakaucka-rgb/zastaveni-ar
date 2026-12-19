@@ -38,6 +38,16 @@ def build_socha(it,base):
     P=solid([box(.95,.18,.95),box(.82,.10,.82,y=.18),box(.62,1.05,.62,y=.28),box(.78,.08,.78,y=1.33),box(.70,.06,.70,y=1.41)],(.59,.57,.55))
     pl=plaque([(it['napis'],110,True)]+[(t,48,False) for t in it['deska']]+[(it['osud'],56,True),('Zastavení · zmizelé sochy',40,False)])
     return {'podstavec':P,'busta':ghost_bust(1.47),'deska':quad(.5,.3125,pl,y=.55,z=.311)}
+def build_pomnik(it,base):
+    H=it.get('vyska_m',6.0)
+    P=solid([box(2.2,.25,2.2),box(1.8,.25,1.8,y=.25)],(.59,.57,.55))
+    # průsvitný obrys vysokého pomníku: hranol zužující se vzhůru
+    o=trimesh.creation.cylinder(radius=1,height=1,sections=4); o.apply_transform(trimesh.transformations.rotation_matrix(np.pi/4,[0,0,1]))
+    o=trimesh.creation.cone(radius=.9,height=H-.5,sections=4); o.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2,[1,0,0])); o.apply_transform(trimesh.transformations.rotation_matrix(np.pi/4,[0,1,0])); o.apply_translation([0,.5,0])
+    o.visual=TextureVisuals(material=PBRMaterial(baseColorFactor=[.93,.86,.95,.30],emissiveFactor=[.18,.10,.20],roughnessFactor=.6,metallicFactor=0,alphaMode='BLEND',doubleSided=True))
+    o.metadata['mat']=dict(color=(.93,.86,.95),opacity=.30,emissive=(.18,.10,.20)); o.metadata['both']=True
+    pl=plaque([(it['napis'],96,True)]+[(t,46,False) for t in it['deska']]+[(it['osud'],52,True),('Zastavení · zmizelé sochy',38,False)])
+    return {'zaklad':P,'obrys':o,'deska':quad(.72,.45,pl,y=.03,z=1.101)}
 def build_misto(it,base):
     img=Image.open(os.path.join(base,it['obrazek'])).convert('RGBA'); w=it.get('sirka_m',2.4); h=w*img.height/img.width; y0=it.get('vyska_spodku_m',.9)
     posts=solid([box(.06,y0+h+.05,.06,x=-w/2-.05),box(.06,y0+h+.05,.06,x=w/2+.05)],(.35,.30,.36))
@@ -82,5 +92,5 @@ def export(parts,out,name):
 if __name__=='__main__':
     src,out=sys.argv[1],sys.argv[2]; os.makedirs(out,exist_ok=True); base=os.path.dirname(os.path.abspath(src))
     for it in json.load(open(src))['dila']:
-        parts={'socha':build_socha,'misto':build_misto,'obraz':build_obraz}[it['typ']](it,base)
+        parts={'socha':build_socha,'pomnik':build_pomnik,'misto':build_misto,'obraz':build_obraz}[it['typ']](it,base)
         print(it['id'],export(parts,out,it['id']))
