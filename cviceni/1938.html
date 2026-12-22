@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1938: Co se stalo se synagogou? – Cvičení Zastavení</title>
+<meta name="description" content="Interaktivní cvičení k místům projektu Zastavení: liberecká synagoga v roce 1938. Pro školy, rodiny i jednotlivce.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Archivo:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22white%22/%3E%3Ctext x=%2216%22 y=%2224%22 font-size=%2218%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%234c1d55%22 font-family=%22Arial%22%3EKA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--pl:#4c1d55;--gr:#184027;--li:#eff483;--la:#cdb4e8;--bg:#f6f5f1;--ok:#2f6b3a;--no:#9b2c2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--pl);font:18px/1.6 Archivo,Arial,sans-serif}
+a{color:var(--pl)}
+header,main,footer{max-width:820px;margin:0 auto;padding:18px 18px}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+header a{text-decoration:none;border-bottom:1px solid currentColor}
+h1,h2,.n{font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:.3em 0 .3em}
+h2{font-size:22px;line-height:1.25;margin:0 0 10px}
+.lead{font-size:20px;margin:0 0 14px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 8px}
+.tri a,.tri span{display:block;border:1px solid rgba(76,29,85,.3);padding:8px 10px;text-decoration:none;font-size:14px;line-height:1.35;background:rgba(255,255,255,.6)}
+.tri b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.bar{display:flex;gap:6px;margin:22px 0 18px}
+.bar i{flex:1;height:6px;background:rgba(76,29,85,.15);border-radius:3px}
+.bar i.on{background:var(--pl)}
+.step{background:#fff;border:1px solid rgba(76,29,85,.18);box-shadow:0 10px 30px rgba(76,29,85,.10);padding:20px 20px 22px;margin:0 0 22px}
+.step[hidden]{display:none}
+.step .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px;opacity:.75}
+figure{margin:0 0 14px;background:var(--bg);border-left:4px solid var(--la);padding:10px}
+figure img{display:block;width:100%;max-height:520px;object-fit:contain;background:#eee}
+figcaption{font-size:12px;opacity:.8;margin-top:6px}
+.src{background:var(--bg);border-left:4px solid var(--la);padding:12px 14px;margin:0 0 14px}
+.ch{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.ch button,.ord button{font:inherit;font-size:16px;text-align:left;padding:12px 14px;border:2px solid rgba(76,29,85,.35);background:#fff;color:var(--pl);cursor:pointer;border-radius:4px}
+.ch button:hover,.ord button:hover{border-color:var(--pl)}
+.ch button.sel{background:var(--la);border-color:var(--pl)}
+.ch button.ok{background:#dff0d8;border-color:var(--ok)}
+.ch button.bad{background:#f6dede;border-color:var(--no)}
+.ch button:disabled{cursor:default}
+.fb{margin:10px 0 0;padding:10px 12px;background:var(--li)}
+.fb[hidden]{display:none}
+label{display:block;font-weight:700;margin:14px 0 6px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:2px solid rgba(76,29,85,.35);border-radius:4px;color:var(--pl);background:#fff}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--pl)}
+.ord{display:grid;gap:8px;margin:10px 0}
+.ord button .no{display:inline-block;min-width:1.8em;font-weight:700}
+.ord button.picked{background:var(--la)}
+.ord button.ok{background:#dff0d8;border-color:var(--ok)}
+.ord button.bad{background:#f6dede;border-color:var(--no)}
+.ord .d{display:block;font-size:13px;opacity:.85}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;font:inherit;font-size:16px;font-weight:700;background:var(--gr);color:#fff;border:0;padding:12px 20px;cursor:pointer;text-decoration:none;border-radius:2px}
+.btn.sec{background:transparent;color:var(--pl);border:2px solid var(--pl)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:14px;opacity:.8}
+.misto{background:var(--li);padding:12px 14px;margin-top:14px}
+.quote{font-style:italic;border-left:4px solid var(--li);padding-left:12px;margin:8px 0}
+footer{font-size:13px;opacity:.85;border-top:1px solid rgba(76,29,85,.25);margin-top:20px}
+#sheet{display:none}
+@media(max-width:640px){.tri,.ch{grid-template-columns:1fr}}
+@media print{
+ header,footer,.bar,.act,.step,#intro{display:none!important}
+ #sheet{display:block!important;font-size:13px}
+ #sheet h3{margin:12px 0 2px}
+}
+</style>
+</head>
+<body>
+<header><a href="https://www.karolinaskalova.art/mista/cviceni">← Všechna cvičení</a><a href="https://www.karolinaskalova.art/zastaveni">Zastavení</a></header>
+<main>
+<div id="intro">
+<p class="k" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0">Interaktivní cvičení · asi 20 minut</p>
+<h1>1938: Co se stalo se synagogou?</h1>
+<p class="lead">Budeš pracovat s&nbsp;dobovými fotografiemi a&nbsp;krátkými prameny. Informace se odkrývají postupně. Nejdřív si udělej vlastní názor, pak ho porovnej s&nbsp;tím, co zjistíš.</p>
+<div class="tri">
+<a href="https://www.karolinaskalova.art/mista/stavba-smireni"><b>Místo</b>Rumjancevova ulice, dnes knihovna a&nbsp;synagoga</a>
+<a href="https://www.karolinaskalova.art/mista/historie"><b>Událost</b>Mnichov 1938 a&nbsp;Křišťálová noc</a>
+<a href="https://www.karolinaskalova.art/mista/dejiny-umeni"><b>Dílo</b>Synagoga Karla Königa, 1887–1889</a>
+</div>
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<!-- 1 -->
+<section class="step" id="s1">
+<p class="k">Krok 1 ze 7 · Pozoruj</p>
+<h2>Co je to za stavbu?</h2>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Synagoga_Liberec_1.jpg/960px-Synagoga_Liberec_1.jpg" alt="Velká stavba s&nbsp;věží a&nbsp;kupolí na vyvýšené terase, pod ní menší dům" loading="eager"><figcaption>Liberec, začátek 20. století. Foto neznámý autor, <a href="https://commons.wikimedia.org/wiki/File:Synagoga_Liberec_1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, volné dílo.</figcaption></figure>
+<p>Prohlédni si fotografii. Jakou budovu na ní vidíš? Vyber jednu možnost.</p>
+<div class="ch" data-q="typ">
+<button type="button" data-v="Kostel">Kostel</button>
+<button type="button" data-v="Zámek">Zámek</button>
+<button type="button" data-v="Synagoga" data-ok>Synagoga</button>
+<button type="button" data-v="Radnice">Radnice</button>
+</div>
+<p class="fb" hidden data-fb="typ">Je to <b>synagoga</b>, modlitebna liberecké židovské obce. Postavil ji v&nbsp;letech 1887–1889 vídeňský architekt Karl König. Svou věží a&nbsp;kupolí opravdu připomíná kostel. Stála v&nbsp;dnešní Rumjancevově ulici.</p>
+<label for="a1">Podle čeho jsi to poznal(a), nebo co tě zmátlo?</label>
+<textarea id="a1" data-a="Krok 1 – podle čeho jsem stavbu poznal(a)"></textarea>
+<div class="act"><button class="btn next" type="button" data-req="typ">Pokračovat</button></div>
+</section>
+
+<!-- 2 -->
+<section class="step" id="s2" hidden>
+<p class="k">Krok 2 ze 7 · Odhadni</p>
+<h2>Píše se rok 1938</h2>
+<div class="src"><p style="margin:0">Na konci září 1938 podepsali zástupci Německa, Itálie, Francie a&nbsp;Velké Británie v&nbsp;Mnichově dohodu. Pohraničí Československa, a&nbsp;s&nbsp;ním i&nbsp;Liberec, připadlo nacistickému Německu.</p></div>
+<p>Co se podle tebe stalo se synagogou v&nbsp;následujících týdnech?</p>
+<div class="ch" data-q="odhad" data-free>
+<button type="button" data-v="Zůstala, jak byla">Zůstala, jak byla</button>
+<button type="button" data-v="Zavřeli ji">Zavřeli ji</button>
+<button type="button" data-v="Změnili ji na jinou budovu">Změnili ji na jinou budovu</button>
+<button type="button" data-v="Zničili ji">Zničili ji</button>
+</div>
+<label for="a2">Proč si to myslíš?</label>
+<textarea id="a2" data-a="Krok 2 – proč si myslím, co se stalo"></textarea>
+<p class="hint">Teď nehodnotíme, jestli máš pravdu. Ke svému odhadu se vrátíš na konci.</p>
+<div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button" data-req="odhad">Pokračovat</button></div>
+</section>
+
+<!-- 3 -->
+<section class="step" id="s3" hidden>
+<p class="k">Krok 3 ze 7 · Seřaď</p>
+<h2>Co se stalo na podzim 1938?</h2>
+<p>Klikej na události v&nbsp;pořadí, v&nbsp;jakém se podle tebe staly. Začni tou nejstarší.</p>
+<div class="ord" id="ord">
+<button type="button" data-i="2">V&nbsp;Liberci vítá jásající dav na náměstí Adolfa Hitlera a&nbsp;Konrada Henleina.<span class="d" hidden>2. prosince 1938</span></button>
+<button type="button" data-i="0">Zástupci čtyř velmocí podepisují Mnichovskou dohodu.<span class="d" hidden>30. září 1938</span></button>
+<button type="button" data-i="1">Nacisté zapalují libereckou synagogu. Shoří do základů.<span class="d" hidden>10. listopadu 1938, Křišťálová noc</span></button>
+</div>
+<p class="fb" hidden id="ordfb">Liberečtí Židé, kteří mohli, odešli z&nbsp;pohraničí do vnitrozemí už v&nbsp;září 1938. Odcházeli také Češi a&nbsp;němečtí odpůrci nacismu. Synagogu zapálili ráno 10. listopadu 1938, při pogromu, kterému se říká Křišťálová noc. Hořely tehdy synagogy po celém Německu a&nbsp;v&nbsp;obsazeném pohraničí.</p>
+<div class="act"><button class="btn sec" type="button" id="ordreset">Začít znovu</button><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button" data-req="ord">Pokračovat</button></div>
+</section>
+
+<!-- 4 -->
+<section class="step" id="s4" hidden>
+<p class="k">Krok 4 ze 7 · Zjisti</p>
+<h2>Kdo sem chodil</h2>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Old_Synagogue_in_Liberec_%28Reichenberg%29_-_interion_%28c._1930%29.png/960px-Old_Synagogue_in_Liberec_%28Reichenberg%29_-_interion_%28c._1930%29.png" alt="Interiér synagogy s&nbsp;lavicemi, galeriemi a&nbsp;klenbou" loading="lazy"><figcaption>Interiér liberecké synagogy, asi 1930. Foto neznámý autor, <a href="https://commons.wikimedia.org/wiki/File:Old_Synagogue_in_Liberec_(Reichenberg)_-_interion_(c._1930).png" target="_blank" rel="noopener">Wikimedia Commons</a>, volné dílo.</figcaption></figure>
+<div class="src"><p style="margin:0">Židovská obec v&nbsp;Liberci měla před válkou téměř <b>1&nbsp;500</b> členů.<br>Po válce se jich do Liberce vrátilo <b>37</b>.</p></div>
+<label for="a4">Co ti tato dvě čísla říkají? Napiš to jednou nebo dvěma větami.</label>
+<textarea id="a4" data-a="Krok 4 – co mi říkají čísla 1 500 a 37"></textarea>
+<label for="a4b">Kdo všechno v&nbsp;lavicích na fotografii mohl sedět? Zkus si představit jednoho člověka.</label>
+<textarea id="a4b" data-a="Krok 4 – člověk v lavici"></textarea>
+<div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button">Pokračovat</button></div>
+</section>
+
+<!-- 5 -->
+<section class="step" id="s5" hidden>
+<p class="k">Krok 5 ze 7 · Porovnej</p>
+<h2>Stejné místo dnes</h2>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Knihovna_Liberec_a_synagoga_hled%C3%AD_do_nebes.jpg/960px-Knihovna_Liberec_a_synagoga_hled%C3%AD_do_nebes.jpg" alt="Moderní budova krajské knihovny v&nbsp;Liberci" loading="lazy"><figcaption>Knihovna a&nbsp;synagoga, 2023. Foto Natálie Chalupníčková, <a href="https://commons.wikimedia.org/wiki/File:Knihovna_Liberec_a_synagoga_hled%C3%AD_do_nebes.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0.</figcaption></figure>
+<div class="src"><p style="margin:0">Na místě vypálené synagogy stojí od roku 2000 Krajská vědecká knihovna. Pod jednou střechou s&nbsp;ní je i&nbsp;nová, menší synagoga. Budově se říká Stavba smíření.</p></div>
+<label for="a5">Proč myslíš, že na tomto místě postavili právě knihovnu spolu se synagogou? Co tím chtěli říct?</label>
+<textarea id="a5" data-a="Krok 5 – proč knihovna a synagoga"></textarea>
+<label for="a5b">Najdi jednu věc, která je na obou fotografiích podobná, a&nbsp;jednu, která je úplně jiná.</label>
+<textarea id="a5b" data-a="Krok 5 – podobné a jiné"></textarea>
+<div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button">Pokračovat</button></div>
+</section>
+
+<!-- 6 -->
+<section class="step" id="s6" hidden>
+<p class="k">Krok 6 ze 7 · Přemýšlej</p>
+<h2>Zpátky k&nbsp;tvému odhadu</h2>
+<p>V&nbsp;kroku 2 sis myslel(a): <span class="quote" id="myguess">–</span></p>
+<label for="a6">Jak to bylo doopravdy? Změnil se tvůj názor? Co tě nejvíc překvapilo?</label>
+<textarea id="a6" data-a="Krok 6 – můj odhad a skutečnost"></textarea>
+<label for="a6b">Synagoga zmizela, lidé odešli. Co z&nbsp;toho si město pamatuje a&nbsp;co se zapomnělo?</label>
+<textarea id="a6b" data-a="Krok 6 – co si město pamatuje"></textarea>
+<div class="misto"><b>Na místě.</b> Až půjdeš kolem knihovny v&nbsp;Rumjancevově ulici, zastav se a&nbsp;zkus si představit původní synagogu z&nbsp;prvního obrázku. Kde by stála věž? Co by odsud bylo vidět jinak? Synagogu si můžeš prohlédnout i&nbsp;<a href="../synagoga.html">v&nbsp;rozšířené realitě</a>.</div>
+<div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button">Pokračovat</button></div>
+</section>
+
+<!-- 7 -->
+<section class="step" id="s7" hidden>
+<p class="k">Krok 7 ze 7 · Odešli</p>
+<h2>Hotovo. Pošli své odpovědi</h2>
+<p>Odpovědi dostane autorka projektu Zastavení. Pomůžou jí připravovat další cvičení a&nbsp;workshopy.</p>
+<label for="who">Jméno nebo třída (nepovinné)</label>
+<input type="text" id="who" maxlength="80" placeholder="např. Jana, 8.B, ZŠ Husova">
+<p class="hint">Nepiš sem e-mail, adresu ani jiné osobní údaje. Stačí křestní jméno, přezdívka nebo třída.</p>
+<div class="act"><button class="btn" type="button" id="send">Odeslat odpovědi</button></div>
+<p class="fb" hidden id="sent">Děkujeme, odpovědi jsou odeslané.</p>
+<h2 style="margin-top:22px">Kopie pro tebe nebo pro učitele</h2>
+<p>Odpovědi si můžeš poslat e-mailem (otevře se tvůj e-mailový program a&nbsp;adresu napíšeš sám/sama) nebo si je uložit jako PDF.</p>
+<div class="act"><a class="btn sec" id="mail" href="#">Poslat si odpovědi e-mailem</a><button class="btn sec" type="button" id="print">Uložit jako PDF / vytisknout</button></div>
+<div class="act"><button class="btn sec back" type="button">Zpět</button></div>
+</section>
+
+<div id="sheet"></div>
+</main>
+<footer>
+<p>Cvičení projektu <a href="https://www.karolinaskalova.art/zastaveni">Zastavení</a> (Liberec). Inspirováno metodou práce s&nbsp;prameny, jakou používá <a href="https://www.historylab.cz/" target="_blank" rel="noopener">HistoryLab</a>. Fakta: <a href="https://www.karolinaskalova.art/mista/stavba-smireni">Stavba smíření</a>, <a href="https://www.karolinaskalova.art/mista/historie">Historie ve zkratce</a>.</p>
+<p>Odpovědi se ukládají jen v&nbsp;tomto prohlížeči, dokud je neodešleš. Odeslané odpovědi se ukládají do Google Formuláře autorky projektu.</p>
+</footer>
+
+<script>
+(function(){
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLSeV5-ErR9dBDc4ONfjOpHiDA3GKH_bN08Zq6SQFCT9wzZoOug/formResponse';
+var E_CV='entry.1806621402', E_ODP='entry.1485796104';
+var NAME='1938: Co se stalo se synagogou?';
+var KEY='zcv-1938';
+var st={}; try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var steps=[].slice.call(document.querySelectorAll('.step'));
+var bars=[].slice.call(document.querySelectorAll('.bar i'));
+var cur=st.cur||0;
+function show(i){steps.forEach(function(s,j){s.hidden=j!==i});bars.forEach(function(b,j){b.classList.toggle('on',j<=i)});cur=i;st.cur=i;save();
+  if(steps[i].id==='s6'){document.getElementById('myguess').textContent=(st.odhad||'–')+(st['Krok 2 – proč si myslím, co se stalo']?' – '+st['Krok 2 – proč si myslím, co se stalo']:'');}
+  updNext();}
+function scrollTop(){window.scrollTo({top:document.querySelector('.bar').offsetTop-10,behavior:'smooth'})}
+// volby
+[].forEach.call(document.querySelectorAll('.ch'),function(box){
+  var q=box.dataset.q,free=box.hasAttribute('data-free');
+  var bs=[].slice.call(box.querySelectorAll('button'));
+  function mark(v){bs.forEach(function(b){b.classList.remove('sel','ok','bad');
+    if(free){if(b.dataset.v===v)b.classList.add('sel')}
+    else{b.disabled=true;if(b.hasAttribute('data-ok'))b.classList.add('ok');else if(b.dataset.v===v)b.classList.add('bad')}});
+    var fb=document.querySelector('[data-fb="'+q+'"]');if(fb)fb.hidden=false;}
+  bs.forEach(function(b){b.addEventListener('click',function(){st[q]=b.dataset.v;save();mark(b.dataset.v);updNext()})});
+  if(st[q])mark(st[q]);
+});
+// texty
+[].forEach.call(document.querySelectorAll('textarea[data-a]'),function(t){var k=t.dataset.a;if(st[k])t.value=st[k];t.addEventListener('input',function(){st[k]=t.value;save()})});
+var who=document.getElementById('who');if(st.who)who.value=st.who;who.addEventListener('input',function(){st.who=who.value;save()});
+// razeni
+var ob=[].slice.call(document.querySelectorAll('#ord button'));
+function ordRender(){var p=st.ord||[];ob.forEach(function(b){var k=p.indexOf(b.dataset.i);var no=b.querySelector('.no');if(!no){no=document.createElement('span');no.className='no';b.insertBefore(no,b.firstChild)}
+  no.textContent=k>=0?(k+1)+'.':'';b.classList.toggle('picked',k>=0);b.classList.remove('ok','bad');b.querySelector('.d').hidden=true;b.disabled=false});
+  if(p.length===ob.length){var good=0;ob.forEach(function(b){var k=p.indexOf(b.dataset.i);var ok=String(k)===b.dataset.i;if(ok)good++;b.classList.add(ok?'ok':'bad');b.querySelector('.d').hidden=false;b.disabled=true});
+    var fb=document.getElementById('ordfb');fb.hidden=false;st.ordScore=good+' ze '+ob.length;save();}
+  else document.getElementById('ordfb').hidden=true;}
+ob.forEach(function(b){b.addEventListener('click',function(){st.ord=st.ord||[];if(st.ord.indexOf(b.dataset.i)<0)st.ord.push(b.dataset.i);save();ordRender();updNext()})});
+document.getElementById('ordreset').addEventListener('click',function(){st.ord=[];save();ordRender();updNext()});
+ordRender();
+// navigace
+function updNext(){var n=steps[cur].querySelector('.next');if(!n)return;var r=n.dataset.req;var ok=!r||(r==='ord'?(st.ord||[]).length===ob.length:!!st[r]);n.disabled=!ok}
+[].forEach.call(document.querySelectorAll('.next'),function(b){b.addEventListener('click',function(){if(cur<steps.length-1){show(cur+1);scrollTop()}})});
+[].forEach.call(document.querySelectorAll('.back'),function(b){b.addEventListener('click',function(){if(cur>0){show(cur-1);scrollTop()}})});
+// shrnuti
+function summary(){var L=[];L.push('Cvičení: '+NAME);if(st.who)L.push('Jméno / třída: '+st.who);L.push('');
+  L.push('Krok 1 – jaká je to stavba: '+(st.typ||'–')+(st.typ==='Synagoga'?' (správně)':' (správně: synagoga)'));
+  L.push('Krok 1 – podle čeho: '+(st['Krok 1 – podle čeho jsem stavbu poznal(a)']||'–'));
+  L.push('Krok 2 – můj odhad: '+(st.odhad||'–'));
+  L.push('Krok 2 – proč: '+(st['Krok 2 – proč si myslím, co se stalo']||'–'));
+  L.push('Krok 3 – seřazení událostí: '+(st.ordScore||'–')+' správně');
+  ['Krok 4 – co mi říkají čísla 1 500 a 37','Krok 4 – člověk v lavici','Krok 5 – proč knihovna a synagoga','Krok 5 – podobné a jiné','Krok 6 – můj odhad a skutečnost','Krok 6 – co si město pamatuje'].forEach(function(k){L.push(k+': '+(st[k]||'–'))});
+  return L.join('\n');}
+document.getElementById('send').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='Odesílám…';
+  var body=new URLSearchParams();body.append(E_CV,NAME);body.append(E_ODP,summary());
+  fetch(FORM,{method:'POST',mode:'no-cors',body:body}).then(function(){document.getElementById('sent').hidden=false;b.textContent='Odesláno';st.sent=1;save()})
+  .catch(function(){b.disabled=false;b.textContent='Zkusit odeslat znovu';alert('Odeslání se nepovedlo. Zkontroluj připojení k internetu.')});});
+document.getElementById('mail').addEventListener('click',function(e){e.preventDefault();location.href='mailto:?subject='+encodeURIComponent('Moje odpovědi: '+NAME)+'&body='+encodeURIComponent(summary()+'\n\n'+location.href)});
+document.getElementById('print').addEventListener('click',function(){var s=document.getElementById('sheet');s.innerHTML='';var h=document.createElement('h2');h.textContent=NAME;s.appendChild(h);
+  summary().split('\n').forEach(function(l){var p=document.createElement('p');p.textContent=l;p.style.margin='4px 0';s.appendChild(p)});window.print()});
+show(Math.min(cur,steps.length-1));
+})();
+</script>
+</body>
+</html>
