@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Namaluj si náměstí: radnice v roce 1893 – Cvičení Zastavení</title>
+<meta name="description" content="Interaktivní cvičení k&nbsp;místům projektu Zastavení v&nbsp;Liberci. Pro školy, rodiny i&nbsp;jednotlivce.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Archivo:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22white%22/%3E%3Ctext x=%2216%22 y=%2224%22 font-size=%2218%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%234c1d55%22 font-family=%22Arial%22%3EKA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--pl:#4c1d55;--gr:#184027;--li:#eff483;--la:#cdb4e8;--bg:#f6f5f1;--ok:#2f6b3a;--no:#9b2c2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--pl);font:18px/1.6 Archivo,Arial,sans-serif}
+a{color:var(--pl)}
+header,main,footer{max-width:820px;margin:0 auto;padding:18px 18px}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+header a{text-decoration:none;border-bottom:1px solid currentColor}
+h1,h2,.n{font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:.3em 0 .3em}
+h2{font-size:22px;line-height:1.25;margin:0 0 10px}
+.lead{font-size:20px;margin:0 0 14px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 8px}
+.tri a,.tri span{display:block;border:1px solid rgba(76,29,85,.3);padding:8px 10px;text-decoration:none;font-size:14px;line-height:1.35;background:rgba(255,255,255,.6)}
+.tri b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.bar{display:flex;gap:6px;margin:22px 0 18px}
+.bar i{flex:1;height:6px;background:rgba(76,29,85,.15);border-radius:3px}
+.bar i.on{background:var(--pl)}
+.step{background:#fff;border:1px solid rgba(76,29,85,.18);box-shadow:0 10px 30px rgba(76,29,85,.10);padding:20px 20px 22px;margin:0 0 22px}
+.step[hidden]{display:none}
+.step .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px;opacity:.75}
+figure{margin:0 0 14px;background:var(--bg);border-left:4px solid var(--la);padding:10px}
+figure img{display:block;width:100%;max-height:520px;object-fit:contain;background:#eee}
+figcaption{font-size:12px;opacity:.8;margin-top:6px}
+.src{background:var(--bg);border-left:4px solid var(--la);padding:12px 14px;margin:0 0 14px}
+.ch{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.ch button,.ord button{font:inherit;font-size:16px;text-align:left;padding:12px 14px;border:2px solid rgba(76,29,85,.35);background:#fff;color:var(--pl);cursor:pointer;border-radius:4px}
+.ch button:hover,.ord button:hover{border-color:var(--pl)}
+.ch button.sel{background:var(--la);border-color:var(--pl)}
+.ch button.ok{background:#dff0d8;border-color:var(--ok)}
+.ch button.bad{background:#f6dede;border-color:var(--no)}
+.ch button:disabled{cursor:default}
+.fb{margin:10px 0 0;padding:10px 12px;background:var(--li)}
+.fb[hidden]{display:none}
+label{display:block;font-weight:700;margin:14px 0 6px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:2px solid rgba(76,29,85,.35);border-radius:4px;color:var(--pl);background:#fff}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--pl)}
+.ord{display:grid;gap:8px;margin:10px 0}
+.ord button .no{display:inline-block;min-width:1.8em;font-weight:700}
+.ord button.picked{background:var(--la)}
+.ord button.ok{background:#dff0d8;border-color:var(--ok)}
+.ord button.bad{background:#f6dede;border-color:var(--no)}
+.ord .d{display:block;font-size:13px;opacity:.85}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;font:inherit;font-size:16px;font-weight:700;background:var(--gr);color:#fff;border:0;padding:12px 20px;cursor:pointer;text-decoration:none;border-radius:2px}
+.btn.sec{background:transparent;color:var(--pl);border:2px solid var(--pl)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:14px;opacity:.8}
+.misto{background:var(--li);padding:12px 14px;margin-top:14px}
+.quote{font-style:italic;border-left:4px solid var(--li);padding-left:12px;margin:8px 0}
+footer{font-size:13px;opacity:.85;border-top:1px solid rgba(76,29,85,.25);margin-top:20px}
+#sheet{display:none}
+@media(max-width:640px){.tri,.ch{grid-template-columns:1fr}}
+@media print{
+ header,footer,.bar,.act,.step,#intro{display:none!important}
+ #sheet{display:block!important;font-size:13px}
+ #sheet h3{margin:12px 0 2px}
+}
+
+.sws{grid-template-columns:repeat(2,1fr)}.sws button.sw{display:flex;align-items:center;gap:10px}.sws button.sw i{display:inline-block;width:26px;height:26px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.paint{position:relative;margin:12px 0 4px;border:1px solid rgba(76,29,85,.25);background:#fff;line-height:0}.paint canvas{width:100%;height:auto;display:block}.paint .pl{position:absolute;inset:0;height:100%;touch-action:none;mix-blend-mode:multiply;cursor:crosshair}
+.paint.noimg::after{content:"Fotku se nepodařilo načíst, maluj na bílý papír.";position:absolute;left:12px;top:12px;font-size:14px;line-height:1.3;opacity:.7}
+.cap{font-size:13px;opacity:.75;margin:4px 0 10px}.ptools .pcols{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ptools .pcols button{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);cursor:pointer;padding:0}.ptools .pcols button.sel{box-shadow:0 0 0 3px var(--pl,#4c1d55)}
+.ptools .psz{display:flex;gap:8px;margin:8px 0}.ptools .psz button{font:inherit;padding:8px 12px;background:#fff;border:1px solid rgba(76,29,85,.3);cursor:pointer}.ptools .psz button.sel{background:#4c1d55;color:#fff}
+@media(max-width:640px){.ch.sws{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<header><a href="https://www.karolinaskalova.art/mista/cviceni">← Všechna cvičení</a><a href="https://www.karolinaskalova.art/zastaveni">Zastavení</a></header>
+<main>
+<div id="intro">
+<p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0">Kreativní cvičení · 5 otázek · asi 15 minut</p>
+<h1>Namaluj si náměstí: radnice v&nbsp;roce 1893</h1>
+<p class="lead">Kreativní cvičení. Žádné správné odpovědi, jen ty, místo a&nbsp;stará fotografie. Na konci se dozvíš, co na ní vidíš.</p>
+<div class="tri"><a href="https://www.karolinaskalova.art/mista/radnice-namesti-benese"><b>Místo</b>Náměstí Dr. E. Beneše</a><span><b>Dílo</b>Dobová fotografie radnice, 1893</span><span><b>Ty</b>Tvoje slova, barva, malba a&nbsp;báseň</span></div>
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<section class="step" id="s1"><p class="k">Krok 1 z 6 · Tři slova</p><h2>Co tě napadne jako první?</h2><figure><img src="https://upload.wikimedia.org/wikipedia/commons/9/94/Reichenberg-altes-neues-Rathaus_Liberec-nova-stara-radnice_1893.jpg" alt="Stará a nová radnice v Liberci, 1893" loading="lazy"><figcaption>Stará a&nbsp;nová radnice, 1893. Autor podle Wikimedia Commons Franz Neumann, volné dílo.</figcaption></figure><label for="q1">Podívej se na fotografii a&nbsp;napiš tři slova, která tě napadnou jako první. Nepřemýšlej dlouho.</label><textarea id="q1" data-a="q1"></textarea><div class="act"><button class="btn next" type="button">Pokračovat</button></div></section>
+<section class="step" id="s2" hidden><p class="k">Krok 2 z 6 · Barva</p><h2>Jaká barva ti sedí?</h2><p><b>Fotka je černobílá. Jaká barva k&nbsp;tomuto místu podle tebe nejvíc sedí?</b></p><div class="ch sws" data-q="q2" data-free><button type="button" class="sw" data-v="Švestková" data-hex="#6b2d74"><i style="background:#6b2d74"></i>Švestková</button><button type="button" class="sw" data-v="Nebeská modrá" data-hex="#4f8fd1"><i style="background:#4f8fd1"></i>Nebeská modrá</button><button type="button" class="sw" data-v="Lesní zelená" data-hex="#2f7a4b"><i style="background:#2f7a4b"></i>Lesní zelená</button><button type="button" class="sw" data-v="Slunečná žlutá" data-hex="#f0c419"><i style="background:#f0c419"></i>Slunečná žlutá</button><button type="button" class="sw" data-v="Cihlová" data-hex="#c4553a"><i style="background:#c4553a"></i>Cihlová</button><button type="button" class="sw" data-v="Růžová" data-hex="#e58bb0"><i style="background:#e58bb0"></i>Růžová</button><button type="button" class="sw" data-v="Šedá jako kámen" data-hex="#8d8f93"><i style="background:#8d8f93"></i>Šedá jako kámen</button><button type="button" class="sw" data-v="Půlnoční" data-hex="#1f2a5a"><i style="background:#1f2a5a"></i>Půlnoční</button></div><p class="fb" hidden data-fb="q2">Tvoje barva bude v&nbsp;dalším kroku připravená na štětci.</p><div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button">Pokračovat</button></div></section>
+<section class="step" id="s3" hidden><p class="k">Krok 3 z 6 · Maluj</p><h2>Vybarvi si fotku</h2><p><b>Maluj prstem přímo do fotografie, jako akvarelem. Vybarvi, co chceš: nebe, střechy, lidi, nebo jen náladu.</b></p><div class="paint" data-key="q3" data-src="https://upload.wikimedia.org/wikipedia/commons/9/94/Reichenberg-altes-neues-Rathaus_Liberec-nova-stara-radnice_1893.jpg" data-from="q2"><canvas class="pb" role="img" aria-label="Stará a nová radnice v Liberci, 1893"></canvas><canvas class="pl"></canvas></div><p class="cap">Stará a&nbsp;nová radnice, 1893. Autor podle Wikimedia Commons Franz Neumann, volné dílo.</p><div class="ptools"><div class="pcols"><button type="button" data-hex="#6b2d74" style="background:#6b2d74" aria-label="Švestková"></button><button type="button" data-hex="#4f8fd1" style="background:#4f8fd1" aria-label="Nebeská modrá"></button><button type="button" data-hex="#2f7a4b" style="background:#2f7a4b" aria-label="Lesní zelená"></button><button type="button" data-hex="#f0c419" style="background:#f0c419" aria-label="Slunečná žlutá"></button><button type="button" data-hex="#c4553a" style="background:#c4553a" aria-label="Cihlová"></button><button type="button" data-hex="#e58bb0" style="background:#e58bb0" aria-label="Růžová"></button><button type="button" data-hex="#8d8f93" style="background:#8d8f93" aria-label="Šedá jako kámen"></button><button type="button" data-hex="#1f2a5a" style="background:#1f2a5a" aria-label="Půlnoční"></button></div><div class="psz"><button type="button" data-r="10">Tenký</button><button type="button" data-r="22" class="sel">Střední</button><button type="button" data-r="44">Široký</button></div><div class="act"><button class="btn sec" type="button" data-pclear>Smazat malbu</button><button class="btn sec" type="button" data-psave>Uložit obrázek</button></div></div><p class="hint">Maluj prstem nebo myší. Barvy se vrství jako akvarel, čím víckrát přejedeš, tím sytější. Obrázek se uloží jen k&nbsp;tobě do zařízení.</p><div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button">Pokračovat</button></div></section>
+<section class="step" id="s4" hidden><p class="k">Krok 4 z 6 · Z historie</p><h2>Co na fotce vidíš</h2><div class="src"><p style="margin:0">Menší budova s&nbsp;věží je stará renesanční radnice. Stála uprostřed náměstí od roku 1603 a&nbsp;sloužila městu skoro tři sta let. Za ní se tyčí nová radnice, kterou navrhl vídeňský architekt Franz Neumann. Bohaté textilní město chtělo velkou a&nbsp;slavnostní budovu.</p></div><p><b>Co se se starou radnicí stalo?</b></p><div class="ch" data-q="q4"><button type="button" data-v="Stojí dodnes">Stojí dodnes</button><button type="button" data-v="Zbořili ji" data-ok>Zbořili ji</button><button type="button" data-v="Přestěhovali ji jinam">Přestěhovali ji jinam</button><button type="button" data-v="Shořela">Shořela</button></div><p class="fb" hidden data-fb="q4">Starou radnici zbořili v&nbsp;roce 1894, když se úřady přestěhovaly do nové. Na fotografii je tedy krátká chvíle, kdy stály obě vedle sebe. Její půdorys je dodnes vyznačený v&nbsp;dlažbě náměstí.</p><div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button" data-req="q4">Pokračovat</button></div></section>
+<section class="step" id="s5" hidden><p class="k">Krok 5 z 6 · Haiku</p><h2>Báseň na závěr</h2><label for="q5">Napiš krátké haiku o&nbsp;tomhle místě: tři řádky, nejlépe 5, 7 a&nbsp;5 slabik. Nemusí sedět přesně.</label><textarea id="q5" data-a="q5"></textarea><div class="misto"><b>Na místě.</b> Najdi v&nbsp;dlažbě náměstí obrys staré radnice a&nbsp;postav se doprostřed. Co se změnilo a&nbsp;co zůstalo stejné?</div><div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button">Pokračovat</button></div></section>
+<section class="step" id="s6" hidden>
+<p class="k">Krok 6 z 6 · Odešli</p>
+<h2>Hotovo. Pošli své odpovědi</h2>
+<p>Odpovědi dostane autorka projektu Zastavení. Pomůžou jí připravovat další cvičení a&nbsp;workshopy.</p>
+<label for="who">Jméno nebo třída (nepovinné)</label>
+<input type="text" id="who" maxlength="80" placeholder="např. Jana, 8.B, ZŠ Husova">
+<p class="hint">Nepiš sem e-mail, adresu ani jiné osobní údaje. Stačí křestní jméno, přezdívka nebo třída.</p>
+<div class="act"><button class="btn" type="button" id="send">Odeslat odpovědi</button></div>
+<p class="fb" hidden id="sent">Děkujeme, odpovědi jsou odeslané.</p>
+<h2 style="margin-top:22px">Kopie pro tebe nebo pro učitele</h2>
+<p>Odpovědi si můžeš poslat e-mailem (otevře se tvůj e-mailový program a&nbsp;adresu napíšeš sám/sama) nebo si je uložit jako PDF.</p>
+<div class="act"><a class="btn sec" id="mail" href="#">Poslat si odpovědi e-mailem</a><button class="btn sec" type="button" id="print">Uložit jako PDF / vytisknout</button></div>
+<div class="act"><button class="btn sec back" type="button">Zpět</button></div>
+</section>
+<div id="sheet"></div>
+</main>
+<footer>
+<p>Kreativní cvičení projektu <a href="https://www.karolinaskalova.art/zastaveni">Zastavení</a> (Liberec). Inspirováno přístupem knihy How to Art (Kate Bryan): umění je pro každého a&nbsp;dívat se můžeš po svém.</p>
+<p>Odpovědi se ukládají jen v&nbsp;tomto prohlížeči, dokud je neodešleš. Odeslané odpovědi se ukládají do Google Formuláře autorky projektu.</p>
+</footer>
+<script>
+(function(){
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLSeV5-ErR9dBDc4ONfjOpHiDA3GKH_bN08Zq6SQFCT9wzZoOug/formResponse',E_CV='entry.1806621402',E_ODP='entry.1485796104';
+var NAME="Namaluj si náměstí: radnice v roce 1893",KEY="zcv-k-radnice-v2",LABELS=[["q1", "1. Tři první slova", "text", null], ["q2", "2. Moje barva", "color", null], ["q3", "3. Malba", "paint", null], ["q4", "4. Co se stalo se starou radnicí", "choice", "Zbořili ji"], ["q5", "5. Moje haiku", "text", null]];
+var st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var steps=[].slice.call(document.querySelectorAll('.step'));
+var bars=[].slice.call(document.querySelectorAll('.bar i'));
+var cur=st.cur||0;
+function show(i){steps.forEach(function(s,j){s.hidden=j!==i});bars.forEach(function(b,j){b.classList.toggle('on',j<=i)});cur=i;st.cur=i;save();
+  [].forEach.call(steps[i].querySelectorAll('.paint'),function(w){w.dispatchEvent(new Event('zcv-show'))});
+  [].forEach.call(steps[i].querySelectorAll('[data-echo]'),function(e){e.textContent=st[e.dataset.echo]||'–'});updNext();}
+function top(){window.scrollTo({top:document.querySelector('.bar').offsetTop-10,behavior:'smooth'})}
+[].forEach.call(document.querySelectorAll('.ch'),function(box){
+  var q=box.dataset.q,free=box.hasAttribute('data-free'),bs=[].slice.call(box.querySelectorAll('button'));
+  function mark(v){bs.forEach(function(b){b.classList.remove('sel','ok','bad');
+    if(free){if(b.dataset.v===v)b.classList.add('sel')}
+    else{b.disabled=true;if(b.hasAttribute('data-ok'))b.classList.add('ok');else if(b.dataset.v===v)b.classList.add('bad')}});
+    var fb=document.querySelector('[data-fb="'+q+'"]');if(fb)fb.hidden=false;}
+  bs.forEach(function(b){b.addEventListener('click',function(){st[q]=b.dataset.v;save();mark(b.dataset.v);updNext()})});
+  if(st[q])mark(st[q]);});
+[].forEach.call(document.querySelectorAll('textarea[data-a]'),function(t){var k=t.dataset.a;if(st[k])t.value=st[k];t.addEventListener('input',function(){st[k]=t.value;save()})});
+var who=document.getElementById('who');if(st.who)who.value=st.who;who.addEventListener('input',function(){st.who=who.value;save()});
+var ob=[].slice.call(document.querySelectorAll('#ord button'));
+function ordRender(){if(!ob.length)return;var p=st.ord||[];ob.forEach(function(b){var k=p.indexOf(b.dataset.i);var no=b.querySelector('.no');if(!no){no=document.createElement('span');no.className='no';b.insertBefore(no,b.firstChild)}
+  no.textContent=k>=0?(k+1)+'.':'';b.classList.toggle('picked',k>=0);b.classList.remove('ok','bad');b.querySelector('.d').hidden=true;b.disabled=false});
+  var fb=document.getElementById('ordfb');
+  if(p.length===ob.length){var good=0;ob.forEach(function(b){var ok=String(p.indexOf(b.dataset.i))===b.dataset.i;if(ok)good++;b.classList.add(ok?'ok':'bad');b.querySelector('.d').hidden=false;b.disabled=true});
+    if(fb)fb.hidden=false;st.ord_score=good+' ze '+ob.length+' správně';save();}else if(fb)fb.hidden=true;}
+ob.forEach(function(b){b.addEventListener('click',function(){st.ord=st.ord||[];if(st.ord.indexOf(b.dataset.i)<0)st.ord.push(b.dataset.i);save();ordRender();updNext()})});
+var rs=document.getElementById('ordreset');if(rs)rs.addEventListener('click',function(){st.ord=[];save();ordRender();updNext()});
+ordRender();
+[].forEach.call(document.querySelectorAll('.paint'),function(w){
+  var key=w.dataset.key,pb=w.querySelector('.pb'),pl=w.querySelector('.pl'),bx=pb.getContext('2d'),lx=pl.getContext('2d');
+  var PK=KEY+'-paint',col='#3a6ea5',rad=22,img=new Image(),ready=false;
+  var tools=w.nextElementSibling.nextElementSibling;
+  var cbs=[].slice.call(tools.querySelectorAll('.pcols button')),sbs=[].slice.call(tools.querySelectorAll('.psz button'));
+  function setCol(h){col=h;cbs.forEach(function(b){b.classList.toggle('sel',b.dataset.hex===h)})}
+  cbs.forEach(function(b){b.addEventListener('click',function(){setCol(b.dataset.hex)})});
+  sbs.forEach(function(b){b.addEventListener('click',function(){rad=+b.dataset.r;sbs.forEach(function(x){x.classList.toggle('sel',x===b)})})});
+  setCol(cbs[0].dataset.hex);
+  w.addEventListener('zcv-show',function(){var f=w.dataset.from;if(f&&st[f]){var b=document.querySelector('[data-q="'+f+'"] [data-v="'+st[f]+'"]');if(b){var h=b.dataset.hex;var m=cbs.filter(function(c){return c.dataset.hex===h})[0];if(m)setCol(h)}}});
+  img.crossOrigin='anonymous';
+  img.onload=function(){pb.width=pl.width=img.naturalWidth;pb.height=pl.height=img.naturalHeight;bx.drawImage(img,0,0);ready=true;
+    try{var d=localStorage.getItem(PK);if(d){var o=new Image();o.onload=function(){lx.drawImage(o,0,0)};o.src=d}}catch(e){}};
+  img.onerror=function(){w.classList.add('noimg');pb.width=pl.width=960;pb.height=pl.height=640;bx.fillStyle='#fff';bx.fillRect(0,0,960,640);ready=true};
+  img.src=w.dataset.src;
+  function pos(e){var r=pl.getBoundingClientRect();return [(e.clientX-r.left)*pl.width/r.width,(e.clientY-r.top)*pl.height/r.height,pl.width/r.width]}
+  function hexa(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+  function dab(x,y,s){var R=rad*s*(0.8+Math.random()*0.4);var g=lx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,hexa(col,0.07));g.addColorStop(0.7,hexa(col,0.05));g.addColorStop(1,hexa(col,0));lx.fillStyle=g;lx.beginPath();lx.arc(x,y,R,0,7);lx.fill()}
+  var down=false,last=null;
+  pl.addEventListener('pointerdown',function(e){if(!ready)return;down=true;pl.setPointerCapture(e.pointerId);last=pos(e);dab(last[0],last[1],last[2]);e.preventDefault()});
+  pl.addEventListener('pointermove',function(e){if(!down)return;var p=pos(e);var dx=p[0]-last[0],dy=p[1]-last[1],d=Math.sqrt(dx*dx+dy*dy),step=Math.max(2,rad*p[2]/4),n=Math.ceil(d/step);
+    for(var i=1;i<=n;i++)dab(last[0]+dx*i/n+(Math.random()-.5)*rad*p[2]*.3,last[1]+dy*i/n+(Math.random()-.5)*rad*p[2]*.3,p[2]);last=p;e.preventDefault()});
+  function end(){if(!down)return;down=false;st[key]='namalováno (obrázek si autor/ka uložil/a do svého zařízení)';save();try{localStorage.setItem(PK,pl.toDataURL('image/png'))}catch(e){}}
+  pl.addEventListener('pointerup',end);pl.addEventListener('pointercancel',end);
+  tools.querySelector('[data-pclear]').addEventListener('click',function(){lx.clearRect(0,0,pl.width,pl.height);delete st[key];save();try{localStorage.removeItem(PK)}catch(e){}});
+  tools.querySelector('[data-psave]').addEventListener('click',function(){var c=document.createElement('canvas');c.width=pb.width;c.height=pb.height;var x=c.getContext('2d');x.drawImage(pb,0,0);x.globalCompositeOperation='multiply';x.drawImage(pl,0,0);
+    c.toBlob(function(bl){var fn='zastaveni-'+KEY.replace(/^zcv-|-v2$/g,'')+'.png';var f;try{f=new File([bl],fn,{type:'image/png'})}catch(e){}
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:NAME}).catch(function(){})}
+      else{var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}},'image/png')});
+});
+function updNext(){var n=steps[cur].querySelector('.next');if(!n)return;var r=n.dataset.req;var ok=!r||(r==='ord'?(st.ord||[]).length===ob.length:!!st[r]);n.disabled=!ok}
+[].forEach.call(document.querySelectorAll('.next'),function(b){b.addEventListener('click',function(){if(cur<steps.length-1){show(cur+1);top()}})});
+[].forEach.call(document.querySelectorAll('.back'),function(b){b.addEventListener('click',function(){if(cur>0){show(cur-1);top()}})});
+function summary(){var L=['Cvičení: '+NAME];if(st.who)L.push('Jméno / třída: '+st.who);L.push('');
+  LABELS.forEach(function(l){var k=l[0],v;if(l[2]==='order')v=st.ord_score||'–';else{v=st[k]||'–';if(l[2]==='choice'&&l[3])v+=(v===l[3]?' (správně)':' (správně: '+l[3]+')');}
+    L.push(l[1]+': '+v)});return L.join('\n');}
+document.getElementById('send').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='Odesílám…';
+  var body=new URLSearchParams();body.append(E_CV,NAME);body.append(E_ODP,summary());
+  fetch(FORM,{method:'POST',mode:'no-cors',body:body}).then(function(){document.getElementById('sent').hidden=false;b.textContent='Odesláno';st.sent=1;save()})
+  .catch(function(){b.disabled=false;b.textContent='Zkusit odeslat znovu'});});
+document.getElementById('mail').addEventListener('click',function(e){e.preventDefault();location.href='mailto:?subject='+encodeURIComponent('Moje odpovědi: '+NAME)+'&body='+encodeURIComponent(summary()+'\n\n'+location.href)});
+document.getElementById('print').addEventListener('click',function(){var s=document.getElementById('sheet');s.innerHTML='';var h=document.createElement('h2');h.textContent=NAME;s.appendChild(h);
+  summary().split('\n').forEach(function(l){var p=document.createElement('p');p.textContent=l;p.style.margin='4px 0';s.appendChild(p)});window.print()});
+show(Math.min(cur,steps.length-1));
+})();
+</script>
+</body>
+</html>

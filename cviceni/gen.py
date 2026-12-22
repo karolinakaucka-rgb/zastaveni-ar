@@ -2,6 +2,7 @@
 # Spuštění: python3 gen.py  → <slug>.html + index.html v této složce.
 import os, re, html as H, json, random
 from cviceni_data import EX
+from kreativni_data import EXK
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSS = open(os.path.join(HERE, "_sablona.css")).read()
@@ -42,6 +43,20 @@ def question(q, qi):
         fb = f'<p class="fb" hidden id="ordfb">{nb(q["fb"])}</p>' if q.get("fb") else '<p class="fb" hidden id="ordfb">Takhle šly události za sebou.</p>'
         return (f'<p><b>{lab}</b></p><div class="ord" id="ord">{bs}</div>{fb}'
                 '<div class="act"><button class="btn sec" type="button" id="ordreset">Začít znovu</button></div>'), "ord"
+    if t == "color":  # volná volba barvy, vzorník
+        bs = "".join(f'<button type="button" class="sw" data-v="{H.escape(n)}" data-hex="{c}"><i style="background:{c}"></i>{nb(n)}</button>' for n, c in q["colors"])
+        fb = f'<p class="fb" hidden data-fb="{key}">{nb(q["fb"])}</p>' if q.get("fb") else ""
+        return f'<p><b>{lab}</b></p><div class="ch sws" data-q="{key}" data-free>{bs}</div>{fb}', key
+    if t == "paint":  # malování prstem do fotky jako akvarelem
+        url, alt, cap = q["img"]
+        cols = "".join(f'<button type="button" data-hex="{c}" style="background:{c}" aria-label="{H.escape(n)}"></button>' for n, c in q["colors"])
+        return (f'<p><b>{lab}</b></p><div class="paint" data-key="{key}" data-src="{url}" data-from="{q.get("from", "")}">'
+                f'<canvas class="pb" role="img" aria-label="{H.escape(alt)}"></canvas><canvas class="pl"></canvas></div>'
+                f'<p class="cap">{nb(cap)}</p>'
+                f'<div class="ptools"><div class="pcols">{cols}</div>'
+                '<div class="psz"><button type="button" data-r="10">Tenký</button><button type="button" data-r="22" class="sel">Střední</button><button type="button" data-r="44">Široký</button></div>'
+                '<div class="act"><button class="btn sec" type="button" data-pclear>Smazat malbu</button><button class="btn sec" type="button" data-psave>Uložit obrázek</button></div></div>'
+                '<p class="hint">Maluj prstem nebo myší. Barvy se vrství jako akvarel, čím víckrát přejedeš, tím sytější. Obrázek se uloží jen k&nbsp;tobě do zařízení.</p>'), key
     # text
     return f'<label for="{key}">{lab}</label><textarea id="{key}" data-a="{key}"></textarea>', key
 
@@ -100,17 +115,17 @@ def page(ex):
 <header><a href="{WEB}/mista/cviceni">← Všechna cvičení</a><a href="{WEB}/zastaveni">Zastavení</a></header>
 <main>
 <div id="intro">
-<p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0">Interaktivní cvičení · {len(steps)} otázek · asi 15 minut</p>
+<p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0">{ex.get("kind", "Interaktivní cvičení")} · {len(steps)} otázek · asi 15 minut</p>
 <h1>{nb(H.escape(title))}</h1>
 <p class="lead">{nb(ex["intro"])}</p>
-<div class="tri">{box(ex["place"], "Místo")}{box(ex["event"], "Událost")}{box(ex["work"], "Dílo")}</div>
+<div class="tri">{"".join(box(ex[f], l) for f, l in zip(("place", "event", "work"), ex.get("tri", ("Místo", "Událost", "Dílo"))))}</div>
 <div class="bar" aria-hidden="true">{bar}</div>
 </div>
 {chr(10).join(out)}
 <div id="sheet"></div>
 </main>
 <footer>
-<p>Cvičení projektu <a href="{WEB}/zastaveni">Zastavení</a> (Liberec). Inspirováno metodou práce s&nbsp;prameny, jakou používá <a href="https://www.historylab.cz/" target="_blank" rel="noopener">HistoryLab</a>. Fakta a&nbsp;zdroje: <a href="{WEB}/mista/historie">Historie ve zkratce</a>, <a href="{WEB}/mista/dejiny-umeni">Z&nbsp;dějin umění</a>.</p>
+<p>{nb(ex["foot"]) if ex.get("foot") else f'Cvičení projektu <a href="{WEB}/zastaveni">Zastavení</a> (Liberec). Inspirováno metodou práce s&nbsp;prameny, jakou používá <a href="https://www.historylab.cz/" target="_blank" rel="noopener">HistoryLab</a>. Fakta a&nbsp;zdroje: <a href="{WEB}/mista/historie">Historie ve zkratce</a>, <a href="{WEB}/mista/dejiny-umeni">Z&nbsp;dějin umění</a>.'}</p>
 <p>Odpovědi se ukládají jen v&nbsp;tomto prohlížeči, dokud je neodešleš. Odeslané odpovědi se ukládají do Google Formuláře autorky projektu.</p>
 </footer>
 <script>
@@ -129,6 +144,7 @@ var steps=[].slice.call(document.querySelectorAll('.step'));
 var bars=[].slice.call(document.querySelectorAll('.bar i'));
 var cur=st.cur||0;
 function show(i){steps.forEach(function(s,j){s.hidden=j!==i});bars.forEach(function(b,j){b.classList.toggle('on',j<=i)});cur=i;st.cur=i;save();
+  [].forEach.call(steps[i].querySelectorAll('.paint'),function(w){w.dispatchEvent(new Event('zcv-show'))});
   [].forEach.call(steps[i].querySelectorAll('[data-echo]'),function(e){e.textContent=st[e.dataset.echo]||'–'});updNext();}
 function top(){window.scrollTo({top:document.querySelector('.bar').offsetTop-10,behavior:'smooth'})}
 [].forEach.call(document.querySelectorAll('.ch'),function(box){
@@ -150,6 +166,36 @@ function ordRender(){if(!ob.length)return;var p=st.ord||[];ob.forEach(function(b
 ob.forEach(function(b){b.addEventListener('click',function(){st.ord=st.ord||[];if(st.ord.indexOf(b.dataset.i)<0)st.ord.push(b.dataset.i);save();ordRender();updNext()})});
 var rs=document.getElementById('ordreset');if(rs)rs.addEventListener('click',function(){st.ord=[];save();ordRender();updNext()});
 ordRender();
+[].forEach.call(document.querySelectorAll('.paint'),function(w){
+  var key=w.dataset.key,pb=w.querySelector('.pb'),pl=w.querySelector('.pl'),bx=pb.getContext('2d'),lx=pl.getContext('2d');
+  var PK=KEY+'-paint',col='#3a6ea5',rad=22,img=new Image(),ready=false;
+  var tools=w.nextElementSibling.nextElementSibling;
+  var cbs=[].slice.call(tools.querySelectorAll('.pcols button')),sbs=[].slice.call(tools.querySelectorAll('.psz button'));
+  function setCol(h){col=h;cbs.forEach(function(b){b.classList.toggle('sel',b.dataset.hex===h)})}
+  cbs.forEach(function(b){b.addEventListener('click',function(){setCol(b.dataset.hex)})});
+  sbs.forEach(function(b){b.addEventListener('click',function(){rad=+b.dataset.r;sbs.forEach(function(x){x.classList.toggle('sel',x===b)})})});
+  setCol(cbs[0].dataset.hex);
+  w.addEventListener('zcv-show',function(){var f=w.dataset.from;if(f&&st[f]){var b=document.querySelector('[data-q="'+f+'"] [data-v="'+st[f]+'"]');if(b){var h=b.dataset.hex;var m=cbs.filter(function(c){return c.dataset.hex===h})[0];if(m)setCol(h)}}});
+  img.crossOrigin='anonymous';
+  img.onload=function(){pb.width=pl.width=img.naturalWidth;pb.height=pl.height=img.naturalHeight;bx.drawImage(img,0,0);ready=true;
+    try{var d=localStorage.getItem(PK);if(d){var o=new Image();o.onload=function(){lx.drawImage(o,0,0)};o.src=d}}catch(e){}};
+  img.onerror=function(){w.classList.add('noimg');pb.width=pl.width=960;pb.height=pl.height=640;bx.fillStyle='#fff';bx.fillRect(0,0,960,640);ready=true};
+  img.src=w.dataset.src;
+  function pos(e){var r=pl.getBoundingClientRect();return [(e.clientX-r.left)*pl.width/r.width,(e.clientY-r.top)*pl.height/r.height,pl.width/r.width]}
+  function hexa(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+  function dab(x,y,s){var R=rad*s*(0.8+Math.random()*0.4);var g=lx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,hexa(col,0.07));g.addColorStop(0.7,hexa(col,0.05));g.addColorStop(1,hexa(col,0));lx.fillStyle=g;lx.beginPath();lx.arc(x,y,R,0,7);lx.fill()}
+  var down=false,last=null;
+  pl.addEventListener('pointerdown',function(e){if(!ready)return;down=true;pl.setPointerCapture(e.pointerId);last=pos(e);dab(last[0],last[1],last[2]);e.preventDefault()});
+  pl.addEventListener('pointermove',function(e){if(!down)return;var p=pos(e);var dx=p[0]-last[0],dy=p[1]-last[1],d=Math.sqrt(dx*dx+dy*dy),step=Math.max(2,rad*p[2]/4),n=Math.ceil(d/step);
+    for(var i=1;i<=n;i++)dab(last[0]+dx*i/n+(Math.random()-.5)*rad*p[2]*.3,last[1]+dy*i/n+(Math.random()-.5)*rad*p[2]*.3,p[2]);last=p;e.preventDefault()});
+  function end(){if(!down)return;down=false;st[key]='namalováno (obrázek si autor/ka uložil/a do svého zařízení)';save();try{localStorage.setItem(PK,pl.toDataURL('image/png'))}catch(e){}}
+  pl.addEventListener('pointerup',end);pl.addEventListener('pointercancel',end);
+  tools.querySelector('[data-pclear]').addEventListener('click',function(){lx.clearRect(0,0,pl.width,pl.height);delete st[key];save();try{localStorage.removeItem(PK)}catch(e){}});
+  tools.querySelector('[data-psave]').addEventListener('click',function(){var c=document.createElement('canvas');c.width=pb.width;c.height=pb.height;var x=c.getContext('2d');x.drawImage(pb,0,0);x.globalCompositeOperation='multiply';x.drawImage(pl,0,0);
+    c.toBlob(function(bl){var fn='zastaveni-'+KEY.replace(/^zcv-|-v2$/g,'')+'.png';var f;try{f=new File([bl],fn,{type:'image/png'})}catch(e){}
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:NAME}).catch(function(){})}
+      else{var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}},'image/png')});
+});
 function updNext(){var n=steps[cur].querySelector('.next');if(!n)return;var r=n.dataset.req;var ok=!r||(r==='ord'?(st.ord||[]).length===ob.length:!!st[r]);n.disabled=!ok}
 [].forEach.call(document.querySelectorAll('.next'),function(b){b.addEventListener('click',function(){if(cur<steps.length-1){show(cur+1);top()}})});
 [].forEach.call(document.querySelectorAll('.back'),function(b){b.addEventListener('click',function(){if(cur>0){show(cur-1);top()}})});
@@ -180,5 +226,7 @@ def index():
 if __name__ == "__main__":
     for ex in EX:
         open(os.path.join(HERE, ex["slug"] + ".html"), "w").write(page(ex))
+    for ex in EXK:  # kreativní řada, zatím na zkoušku a mimo přehled
+        open(os.path.join(HERE, ex["slug"] + ".html"), "w").write(page(ex))
     open(os.path.join(HERE, "index.html"), "w").write(index())
-    print(len(EX), "cvičení")
+    print(len(EX), "cvičení +", len(EXK), "kreativní")
