@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divadlo a Klimtova opona: bohaté město se předvádí – Cvičení Zastavení</title>
+<meta name="description" content="Interaktivní cvičení k&nbsp;místům projektu Zastavení v&nbsp;Liberci. Pro školy, rodiny i&nbsp;jednotlivce.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Archivo:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22white%22/%3E%3Ctext x=%2216%22 y=%2224%22 font-size=%2218%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%234c1d55%22 font-family=%22Arial%22%3EKA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--pl:#4c1d55;--gr:#184027;--li:#eff483;--la:#cdb4e8;--bg:#f6f5f1;--ok:#2f6b3a;--no:#9b2c2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--pl);font:18px/1.6 Archivo,Arial,sans-serif}
+a{color:var(--pl)}
+header,main,footer{max-width:820px;margin:0 auto;padding:18px 18px}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+header a{text-decoration:none;border-bottom:1px solid currentColor}
+h1,h2,.n{font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:.3em 0 .3em}
+h2{font-size:22px;line-height:1.25;margin:0 0 10px}
+.lead{font-size:20px;margin:0 0 14px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 8px}
+.tri a,.tri span{display:block;border:1px solid rgba(76,29,85,.3);padding:8px 10px;text-decoration:none;font-size:14px;line-height:1.35;background:rgba(255,255,255,.6)}
+.tri b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.bar{display:flex;gap:6px;margin:22px 0 18px}
+.bar i{flex:1;height:6px;background:rgba(76,29,85,.15);border-radius:3px}
+.bar i.on{background:var(--pl)}
+.step{background:#fff;border:1px solid rgba(76,29,85,.18);box-shadow:0 10px 30px rgba(76,29,85,.10);padding:20px 20px 22px;margin:0 0 22px}
+.step[hidden]{display:none}
+.step .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px;opacity:.75}
+figure{margin:0 0 14px;background:var(--bg);border-left:4px solid var(--la);padding:10px}
+figure img{display:block;width:100%;max-height:520px;object-fit:contain;background:#eee}
+figcaption{font-size:12px;opacity:.8;margin-top:6px}
+.src{background:var(--bg);border-left:4px solid var(--la);padding:12px 14px;margin:0 0 14px}
+.ch{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.ch button,.ord button{font:inherit;font-size:16px;text-align:left;padding:12px 14px;border:2px solid rgba(76,29,85,.35);background:#fff;color:var(--pl);cursor:pointer;border-radius:4px}
+.ch button:hover,.ord button:hover{border-color:var(--pl)}
+.ch button.sel{background:var(--la);border-color:var(--pl)}
+.ch button.ok{background:#dff0d8;border-color:var(--ok)}
+.ch button.bad{background:#f6dede;border-color:var(--no)}
+.ch button:disabled{cursor:default}
+.fb{margin:10px 0 0;padding:10px 12px;background:var(--li)}
+.fb[hidden]{display:none}
+label{display:block;font-weight:700;margin:14px 0 6px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:2px solid rgba(76,29,85,.35);border-radius:4px;color:var(--pl);background:#fff}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--pl)}
+.ord{display:grid;gap:8px;margin:10px 0}
+.ord button .no{display:inline-block;min-width:1.8em;font-weight:700}
+.ord button.picked{background:var(--la)}
+.ord button.ok{background:#dff0d8;border-color:var(--ok)}
+.ord button.bad{background:#f6dede;border-color:var(--no)}
+.ord .d{display:block;font-size:13px;opacity:.85}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;font:inherit;font-size:16px;font-weight:700;background:var(--gr);color:#fff;border:0;padding:12px 20px;cursor:pointer;text-decoration:none;border-radius:2px}
+.btn.sec{background:transparent;color:var(--pl);border:2px solid var(--pl)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:14px;opacity:.8}
+.misto{background:var(--li);padding:12px 14px;margin-top:14px}
+.quote{font-style:italic;border-left:4px solid var(--li);padding-left:12px;margin:8px 0}
+footer{font-size:13px;opacity:.85;border-top:1px solid rgba(76,29,85,.25);margin-top:20px}
+#sheet{display:none}
+@media(max-width:640px){.tri,.ch{grid-template-columns:1fr}}
+@media print{
+ header,footer,.bar,.act,.step,#intro{display:none!important}
+ #sheet{display:block!important;font-size:13px}
+ #sheet h3{margin:12px 0 2px}
+}
+
+</style>
+</head>
+<body>
+<header><a href="https://www.karolinaskalova.art/mista/cviceni">← Všechna cvičení</a><a href="https://www.karolinaskalova.art/zastaveni">Zastavení</a></header>
+<main>
+<div id="intro">
+<p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0">Interaktivní cvičení · 5 otázek · asi 15 minut</p>
+<h1>Divadlo a&nbsp;Klimtova opona: bohaté město se předvádí</h1>
+<p class="lead">Divadlo vedle radnice postavili architekti z&nbsp;Vídně a&nbsp;oponu malovali slavní malíři. Zjistíš, proč právě oni.</p>
+<div class="tri"><a href="https://www.karolinaskalova.art/mista/radnice-namesti-benese"><b>Místo</b>Divadlo F. X. Šaldy vedle radnice</a><a href="https://www.karolinaskalova.art/mista/historie"><b>Událost</b>Bohatnoucí textilní město v&nbsp;19. století</a><a href="https://www.karolinaskalova.art/mista/dejiny-umeni"><b>Dílo</b>Opona Triumf lásky, 1883</a></div>
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<section class="step" id="s1"><p class="k">Krok 1 z 6 · Pozoruj</p><h2>Průčelí divadla</h2><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Liberec_divadlo_F._X._%C5%A0aldy_2.jpg/960px-Liberec_divadlo_F._X._%C5%A0aldy_2.jpg" alt="Zdobené průčelí divadla se sochami" loading="lazy"><figcaption>Divadlo F. X. Šaldy. Foto VitVit, <a href="https://commons.wikimedia.org/wiki/File:Liberec_divadlo_F._X._Šaldy_2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0.</figcaption></figure><label for="q1">Jaké ozdoby a&nbsp;sochy vidíš na průčelí? Připomíná ti něco z&nbsp;jiných měst?</label><textarea id="q1" data-a="q1"></textarea><div class="act"><button class="btn next" type="button">Pokračovat</button></div></section>
+<section class="step" id="s2" hidden><p class="k">Krok 2 z 6 · Zjisti</p><h2>Kdo divadlo postavil</h2><p><b>Odkud byli architekti divadla?</b></p><div class="ch" data-q="q2"><button type="button" data-v="Z Berlína">Z&nbsp;Berlína</button><button type="button" data-v="Z Liberce">Z&nbsp;Liberce</button><button type="button" data-v="Z Prahy">Z&nbsp;Prahy</button><button type="button" data-v="Z Vídně" data-ok>Z&nbsp;Vídně</button></div><p class="fb" hidden data-fb="q2">Divadlo postavili vídeňští architekti Fellner a&nbsp;Helmer. Navrhli divadla v&nbsp;mnoha městech střední Evropy.</p><div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button" data-req="q2">Pokračovat</button></div></section>
+<section class="step" id="s3" hidden><p class="k">Krok 3 z 6 · Zjisti</p><h2>Kdo maloval oponu</h2><p><b>Kdo namaloval hlavní oponu divadla?</b></p><div class="ch" data-q="q3"><button type="button" data-v="Alfons Mucha">Alfons Mucha</button><button type="button" data-v="Gustav Klimt s bratrem Ernstem a Franzem Matschem" data-ok>Gustav Klimt s&nbsp;bratrem Ernstem a&nbsp;Franzem Matschem</button><button type="button" data-v="Josef Lada">Josef Lada</button><button type="button" data-v="Neznámý liberecký malíř">Neznámý liberecký malíř</button></div><p class="fb" hidden data-fb="q3">Oponu Triumf lásky namalovali v&nbsp;roce 1883 ještě jako studenti Gustav Klimt, jeho bratr Ernst a&nbsp;Franz Matsch.</p><div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button" data-req="q3">Pokračovat</button></div></section>
+<section class="step" id="s4" hidden><p class="k">Krok 4 z 6 · Přemýšlej</p><h2>Proč z&nbsp;Vídně?</h2><p><b>Proč si textilní Liberec objednal umělce z&nbsp;Vídně, a&nbsp;ne z&nbsp;Prahy?</b></p><div class="ch" data-q="q4" data-free><button type="button" data-v="Vídeň byla hlavním městem monarchie">Vídeň byla hlavním městem monarchie</button><button type="button" data-v="Většina obyvatel Liberce mluvila německy">Většina obyvatel Liberce mluvila německy</button><button type="button" data-v="Chtěli mít to nejlepší a nejmódnější">Chtěli mít to nejlepší a&nbsp;nejmódnější</button><button type="button" data-v="Pražští umělci nechtěli">Pražští umělci nechtěli</button></div><p class="fb" hidden data-fb="q4">Liberec byl tehdy převážně německy mluvící město v&nbsp;Rakousku-Uhersku a&nbsp;Vídeň byla jeho kulturním centrem. Bohatí továrníci chtěli, aby se město mohlo měřit s&nbsp;velkými městy monarchie.</p><div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button" data-req="q4">Pokračovat</button></div></section>
+<section class="step" id="s5" hidden><p class="k">Krok 5 z 6 · Tvoř</p><h2>Opona pro dnešek</h2><label for="q5">Navrhni oponu pro liberecké divadlo dnes. Co by na ní mělo být a&nbsp;proč?</label><textarea id="q5" data-a="q5"></textarea><div class="misto"><b>Na místě.</b> Postav se před divadlo a&nbsp;najdi na průčelí tři věci, kterých sis na fotografii nevšiml(a).</div><div class="act"><button class="btn sec back" type="button">Zpět</button><button class="btn next" type="button">Pokračovat</button></div></section>
+<section class="step" id="s6" hidden>
+<p class="k">Krok 6 z 6 · Odešli</p>
+<h2>Hotovo. Pošli své odpovědi</h2>
+<p>Odpovědi dostane autorka projektu Zastavení. Pomůžou jí připravovat další cvičení a&nbsp;workshopy.</p>
+<label for="who">Jméno nebo třída (nepovinné)</label>
+<input type="text" id="who" maxlength="80" placeholder="např. Jana, 8.B, ZŠ Husova">
+<p class="hint">Nepiš sem e-mail, adresu ani jiné osobní údaje. Stačí křestní jméno, přezdívka nebo třída.</p>
+<div class="act"><button class="btn" type="button" id="send">Odeslat odpovědi</button></div>
+<p class="fb" hidden id="sent">Děkujeme, odpovědi jsou odeslané.</p>
+<h2 style="margin-top:22px">Kopie pro tebe nebo pro učitele</h2>
+<p>Odpovědi si můžeš poslat e-mailem (otevře se tvůj e-mailový program a&nbsp;adresu napíšeš sám/sama) nebo si je uložit jako PDF.</p>
+<div class="act"><a class="btn sec" id="mail" href="#">Poslat si odpovědi e-mailem</a><button class="btn sec" type="button" id="print">Uložit jako PDF / vytisknout</button></div>
+<div class="act"><button class="btn sec back" type="button">Zpět</button></div>
+</section>
+<div id="sheet"></div>
+</main>
+<footer>
+<p>Cvičení projektu <a href="https://www.karolinaskalova.art/zastaveni">Zastavení</a> (Liberec). Inspirováno metodou práce s&nbsp;prameny, jakou používá <a href="https://www.historylab.cz/" target="_blank" rel="noopener">HistoryLab</a>. Fakta a&nbsp;zdroje: <a href="https://www.karolinaskalova.art/mista/historie">Historie ve zkratce</a>, <a href="https://www.karolinaskalova.art/mista/dejiny-umeni">Z&nbsp;dějin umění</a>.</p>
+<p>Odpovědi se ukládají jen v&nbsp;tomto prohlížeči, dokud je neodešleš. Odeslané odpovědi se ukládají do Google Formuláře autorky projektu.</p>
+</footer>
+<script>
+(function(){
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLSeV5-ErR9dBDc4ONfjOpHiDA3GKH_bN08Zq6SQFCT9wzZoOug/formResponse',E_CV='entry.1806621402',E_ODP='entry.1485796104';
+var NAME="Divadlo a Klimtova opona: bohaté město se předvádí",KEY="zcv-divadlo-v2",LABELS=[["q1", "1. Průčelí divadla", "text", null], ["q2", "2. Odkud byli architekti", "choice", "Z Vídně"], ["q3", "3. Kdo namaloval oponu", "choice", "Gustav Klimt s bratrem Ernstem a Franzem Matschem"], ["q4", "4. Proč umělci z Vídně", "choice", null], ["q5", "5. Moje opona", "text", null]];
+var st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var steps=[].slice.call(document.querySelectorAll('.step'));
+var bars=[].slice.call(document.querySelectorAll('.bar i'));
+var cur=st.cur||0;
+function show(i){steps.forEach(function(s,j){s.hidden=j!==i});bars.forEach(function(b,j){b.classList.toggle('on',j<=i)});cur=i;st.cur=i;save();
+  [].forEach.call(steps[i].querySelectorAll('[data-echo]'),function(e){e.textContent=st[e.dataset.echo]||'–'});updNext();}
+function top(){window.scrollTo({top:document.querySelector('.bar').offsetTop-10,behavior:'smooth'})}
+[].forEach.call(document.querySelectorAll('.ch'),function(box){
+  var q=box.dataset.q,free=box.hasAttribute('data-free'),bs=[].slice.call(box.querySelectorAll('button'));
+  function mark(v){bs.forEach(function(b){b.classList.remove('sel','ok','bad');
+    if(free){if(b.dataset.v===v)b.classList.add('sel')}
+    else{b.disabled=true;if(b.hasAttribute('data-ok'))b.classList.add('ok');else if(b.dataset.v===v)b.classList.add('bad')}});
+    var fb=document.querySelector('[data-fb="'+q+'"]');if(fb)fb.hidden=false;}
+  bs.forEach(function(b){b.addEventListener('click',function(){st[q]=b.dataset.v;save();mark(b.dataset.v);updNext()})});
+  if(st[q])mark(st[q]);});
+[].forEach.call(document.querySelectorAll('textarea[data-a]'),function(t){var k=t.dataset.a;if(st[k])t.value=st[k];t.addEventListener('input',function(){st[k]=t.value;save()})});
+var who=document.getElementById('who');if(st.who)who.value=st.who;who.addEventListener('input',function(){st.who=who.value;save()});
+var ob=[].slice.call(document.querySelectorAll('#ord button'));
+function ordRender(){if(!ob.length)return;var p=st.ord||[];ob.forEach(function(b){var k=p.indexOf(b.dataset.i);var no=b.querySelector('.no');if(!no){no=document.createElement('span');no.className='no';b.insertBefore(no,b.firstChild)}
+  no.textContent=k>=0?(k+1)+'.':'';b.classList.toggle('picked',k>=0);b.classList.remove('ok','bad');b.querySelector('.d').hidden=true;b.disabled=false});
+  var fb=document.getElementById('ordfb');
+  if(p.length===ob.length){var good=0;ob.forEach(function(b){var ok=String(p.indexOf(b.dataset.i))===b.dataset.i;if(ok)good++;b.classList.add(ok?'ok':'bad');b.querySelector('.d').hidden=false;b.disabled=true});
+    if(fb)fb.hidden=false;st.ord_score=good+' ze '+ob.length+' správně';save();}else if(fb)fb.hidden=true;}
+ob.forEach(function(b){b.addEventListener('click',function(){st.ord=st.ord||[];if(st.ord.indexOf(b.dataset.i)<0)st.ord.push(b.dataset.i);save();ordRender();updNext()})});
+var rs=document.getElementById('ordreset');if(rs)rs.addEventListener('click',function(){st.ord=[];save();ordRender();updNext()});
+ordRender();
+function updNext(){var n=steps[cur].querySelector('.next');if(!n)return;var r=n.dataset.req;var ok=!r||(r==='ord'?(st.ord||[]).length===ob.length:!!st[r]);n.disabled=!ok}
+[].forEach.call(document.querySelectorAll('.next'),function(b){b.addEventListener('click',function(){if(cur<steps.length-1){show(cur+1);top()}})});
+[].forEach.call(document.querySelectorAll('.back'),function(b){b.addEventListener('click',function(){if(cur>0){show(cur-1);top()}})});
+function summary(){var L=['Cvičení: '+NAME];if(st.who)L.push('Jméno / třída: '+st.who);L.push('');
+  LABELS.forEach(function(l){var k=l[0],v;if(l[2]==='order')v=st.ord_score||'–';else{v=st[k]||'–';if(l[2]==='choice'&&l[3])v+=(v===l[3]?' (správně)':' (správně: '+l[3]+')');}
+    L.push(l[1]+': '+v)});return L.join('\n');}
+document.getElementById('send').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='Odesílám…';
+  var body=new URLSearchParams();body.append(E_CV,NAME);body.append(E_ODP,summary());
+  fetch(FORM,{method:'POST',mode:'no-cors',body:body}).then(function(){document.getElementById('sent').hidden=false;b.textContent='Odesláno';st.sent=1;save()})
+  .catch(function(){b.disabled=false;b.textContent='Zkusit odeslat znovu'});});
+document.getElementById('mail').addEventListener('click',function(e){e.preventDefault();location.href='mailto:?subject='+encodeURIComponent('Moje odpovědi: '+NAME)+'&body='+encodeURIComponent(summary()+'\n\n'+location.href)});
+document.getElementById('print').addEventListener('click',function(){var s=document.getElementById('sheet');s.innerHTML='';var h=document.createElement('h2');h.textContent=NAME;s.appendChild(h);
+  summary().split('\n').forEach(function(l){var p=document.createElement('p');p.textContent=l;p.style.margin='4px 0';s.appendChild(p)});window.print()});
+show(Math.min(cur,steps.length-1));
+})();
+</script>
+</body>
+</html>
