@@ -1,9 +1,10 @@
 # Kreativní řada cvičení (druhá řada vedle historických). Zatím jedno na zkoušku.
 # Přístup inspirovaný knihou How to Art (Kate Bryan), převyprávěný vlastními slovy, nic z ní nepřebíráme:
 # umění je pro každého a bez žargonu; dívat se po svém; brát vážně, co ve mně místo a dílo vyvolá; tvořit.
-# Pořadí (Karolina 22. 12.): dobová fotka + tři slova, barva, malování prstem do fotky, kousek historie, haiku. Nejvýš 5 otázek.
+# Pořadí (Karolina 22. 12.): dobová fotka + tři slova, barva, malování prstem do fotky, kousek historie, vzkaz. Nejvýš 5 otázek.
 # Fotky jen s volnou licencí. Každé cvičení začíná jinak, historie přijde až potom.
 # Stavební kameny prvních kroků (dají se libovolně skládat), návrh pořadí v NAVRH níže:
+ZAVER = {"k": "Vzkaz", "h": "Vzkaz na závěr", "q": {"type": "text", "label": "Napiš vzkaz. Tomuto místu, nebo někomu, kdo sem přijde po tobě.", "short": "Můj vzkaz"}}
 ZACATKY = {
  "slova": {"k": "Tři slova", "h": "Co tě napadne jako první?", "q": {"type": "text", "label": "Napiš tři slova, která tě napadnou jako první. Nepřemýšlej dlouho.", "short": "Tři první slova"}},
  "barva": {"k": "Barva", "h": "Jaká barva ti sedí?", "q": {"type": "color", "label": "Jaká barva k tomuto místu podle tebe nejvíc sedí?", "short": "Moje barva"}},
@@ -30,7 +31,7 @@ EXK = [
   "intro": "Kreativní cvičení. Žádné správné odpovědi, jen ty, místo a stará fotografie. Na konci se dozvíš, co na ní vidíš.",
   "place": ("/mista/radnice-namesti-benese", "Náměstí Dr. E. Beneše"),
   "event": (None, "Dobová fotografie radnice, 1893"),
-  "work": (None, "Tvoje slova, barva, malba a báseň"),
+  "work": (None, "Tvoje slova, barva, malba a vzkaz"),
   "foot": "Kreativní cvičení projektu <a href=\"https://www.karolinaskalova.art/zastaveni\">Zastavení</a> (Liberec). Inspirováno přístupem knihy How to Art (Kate Bryan): umění je pro každého a dívat se můžeš po svém.",
   "steps": [
    {"k": "Tři slova", "h": "Co tě napadne jako první?", "fig": RADNICE_1893,
@@ -46,8 +47,8 @@ EXK = [
     "q": {"type": "choice", "label": "Co se se starou radnicí stalo?", "short": "Co se stalo se starou radnicí",
           "opts": ["Zbořili ji", "Stojí dodnes", "Přestěhovali ji jinam", "Shořela"], "ok": "Zbořili ji",
           "fb": "Starou radnici zbořili v roce 1894, když se úřady přestěhovaly do nové. Na fotografii je tedy krátká chvíle, kdy stály obě vedle sebe. Její půdorys je dodnes vyznačený v dlažbě náměstí."}},
-   {"k": "Haiku", "h": "Báseň na závěr",
-    "q": {"type": "text", "label": "Napiš krátké haiku o tomhle místě: tři řádky, nejlépe 5, 7 a 5 slabik. Nemusí sedět přesně.", "short": "Moje haiku"},
+   {"k": "Vzkaz", "h": "Vzkaz na závěr",
+    "q": {"type": "text", "label": "Napiš vzkaz. Tomuto místu, nebo někomu, kdo sem přijde po tobě.", "short": "Můj vzkaz"},
     "misto": "Najdi v dlažbě náměstí obrys staré radnice a postav se doprostřed. Co se změnilo a co zůstalo stejné?"},
   ]},
 ]
