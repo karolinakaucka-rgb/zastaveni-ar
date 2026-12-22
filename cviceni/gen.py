@@ -2,6 +2,7 @@
 # Spuštění: python3 gen.py  → <slug>.html + index.html v této složce.
 import os, re, html as H, json, random
 from cviceni_data import EX
+from kreativni_data import EXK
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSS = open(os.path.join(HERE, "_sablona.css")).read()
@@ -103,7 +104,7 @@ def page(ex):
 <p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0">Interaktivní cvičení · {len(steps)} otázek · asi 15 minut</p>
 <h1>{nb(H.escape(title))}</h1>
 <p class="lead">{nb(ex["intro"])}</p>
-<div class="tri">{box(ex["place"], "Místo")}{box(ex["event"], "Událost")}{box(ex["work"], "Dílo")}</div>
+<div class="tri">{"".join(box(ex[f], l) for f, l in zip(("place", "event", "work"), ex.get("tri", ("Místo", "Událost", "Dílo"))))}</div>
 <div class="bar" aria-hidden="true">{bar}</div>
 </div>
 {chr(10).join(out)}
@@ -180,5 +181,7 @@ def index():
 if __name__ == "__main__":
     for ex in EX:
         open(os.path.join(HERE, ex["slug"] + ".html"), "w").write(page(ex))
+    for ex in EXK:  # kreativní řada, zatím na zkoušku a mimo přehled
+        open(os.path.join(HERE, ex["slug"] + ".html"), "w").write(page(ex))
     open(os.path.join(HERE, "index.html"), "w").write(index())
-    print(len(EX), "cvičení")
+    print(len(EX), "cvičení +", len(EXK), "kreativní")
