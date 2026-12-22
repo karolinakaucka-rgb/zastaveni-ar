@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cvičení – Zastavení</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Archivo:wght@400;700&display=swap">
+<style>:root{--pl:#4c1d55;--gr:#184027;--li:#eff483;--la:#cdb4e8;--bg:#f6f5f1;--ok:#2f6b3a;--no:#9b2c2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--pl);font:18px/1.6 Archivo,Arial,sans-serif}
+a{color:var(--pl)}
+header,main,footer{max-width:820px;margin:0 auto;padding:18px 18px}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+header a{text-decoration:none;border-bottom:1px solid currentColor}
+h1,h2,.n{font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:.3em 0 .3em}
+h2{font-size:22px;line-height:1.25;margin:0 0 10px}
+.lead{font-size:20px;margin:0 0 14px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 8px}
+.tri a,.tri span{display:block;border:1px solid rgba(76,29,85,.3);padding:8px 10px;text-decoration:none;font-size:14px;line-height:1.35;background:rgba(255,255,255,.6)}
+.tri b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.bar{display:flex;gap:6px;margin:22px 0 18px}
+.bar i{flex:1;height:6px;background:rgba(76,29,85,.15);border-radius:3px}
+.bar i.on{background:var(--pl)}
+.step{background:#fff;border:1px solid rgba(76,29,85,.18);box-shadow:0 10px 30px rgba(76,29,85,.10);padding:20px 20px 22px;margin:0 0 22px}
+.step[hidden]{display:none}
+.step .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px;opacity:.75}
+figure{margin:0 0 14px;background:var(--bg);border-left:4px solid var(--la);padding:10px}
+figure img{display:block;width:100%;max-height:520px;object-fit:contain;background:#eee}
+figcaption{font-size:12px;opacity:.8;margin-top:6px}
+.src{background:var(--bg);border-left:4px solid var(--la);padding:12px 14px;margin:0 0 14px}
+.ch{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.ch button,.ord button{font:inherit;font-size:16px;text-align:left;padding:12px 14px;border:2px solid rgba(76,29,85,.35);background:#fff;color:var(--pl);cursor:pointer;border-radius:4px}
+.ch button:hover,.ord button:hover{border-color:var(--pl)}
+.ch button.sel{background:var(--la);border-color:var(--pl)}
+.ch button.ok{background:#dff0d8;border-color:var(--ok)}
+.ch button.bad{background:#f6dede;border-color:var(--no)}
+.ch button:disabled{cursor:default}
+.fb{margin:10px 0 0;padding:10px 12px;background:var(--li)}
+.fb[hidden]{display:none}
+label{display:block;font-weight:700;margin:14px 0 6px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:2px solid rgba(76,29,85,.35);border-radius:4px;color:var(--pl);background:#fff}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--pl)}
+.ord{display:grid;gap:8px;margin:10px 0}
+.ord button .no{display:inline-block;min-width:1.8em;font-weight:700}
+.ord button.picked{background:var(--la)}
+.ord button.ok{background:#dff0d8;border-color:var(--ok)}
+.ord button.bad{background:#f6dede;border-color:var(--no)}
+.ord .d{display:block;font-size:13px;opacity:.85}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;font:inherit;font-size:16px;font-weight:700;background:var(--gr);color:#fff;border:0;padding:12px 20px;cursor:pointer;text-decoration:none;border-radius:2px}
+.btn.sec{background:transparent;color:var(--pl);border:2px solid var(--pl)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:14px;opacity:.8}
+.misto{background:var(--li);padding:12px 14px;margin-top:14px}
+.quote{font-style:italic;border-left:4px solid var(--li);padding-left:12px;margin:8px 0}
+footer{font-size:13px;opacity:.85;border-top:1px solid rgba(76,29,85,.25);margin-top:20px}
+#sheet{display:none}
+@media(max-width:640px){.tri,.ch{grid-template-columns:1fr}}
+@media print{
+ header,footer,.bar,.act,.step,#intro{display:none!important}
+ #sheet{display:block!important;font-size:13px}
+ #sheet h3{margin:12px 0 2px}
+}
+
+.cards{display:grid;gap:12px;margin:24px 0}.card{display:block;background:#fff;border:1px solid rgba(76,29,85,.2);padding:16px 18px;text-decoration:none}.card b{display:block;font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:20px}.card span{font-size:14px;opacity:.8}.card:hover{border-color:var(--pl)}</style></head>
+<body><header><a href="https://www.karolinaskalova.art/mista/cviceni">Cvičení na webu</a><a href="https://www.karolinaskalova.art/zastaveni">Zastavení</a></header><main><h1>Cvičení k&nbsp;místům</h1>
+<p class="lead">Interaktivní cvičení projektu Zastavení. Každé spojuje místo v&nbsp;Liberci, událost z&nbsp;dějin města a&nbsp;umělecké dílo. Nejvýš 5 otázek, asi 15 minut.</p>
+<div class="cards"><a class="card" href="sloup.html"><b>Mariánský sloup: díky za konec epidemie</b><span>Zahrada kostela Nalezení sv. Kříže</span></a><a class="card" href="domky.html"><b>Valdštejnské domky: co zbylo ze starého města</b><span>Větrná ulička, Valdštejnské domky</span></a><a class="card" href="divadlo.html"><b>Divadlo a&nbsp;Klimtova opona: bohaté město se předvádí</b><span>Divadlo F. X. Šaldy vedle radnice</span></a><a class="card" href="vystava.html"><b>Výstava 1906: čím se Liberec chtěl pochlubit</b><span>Výstaviště a&nbsp;Harcovská přehrada</span></a><a class="card" href="umelkyne.html"><b>Umělkyně, o&nbsp;kterých nic nevíme</b><span>Severočeské muzeum na Masarykově třídě</span></a><a class="card" href="1938.html"><b>1938: Co se stalo se synagogou?</b><span>Rumjancevova ulice, dnes knihovna a&nbsp;synagoga</span></a><a class="card" href="odsun.html"><b>1945–1946: co po lidech zůstalo</b><span>Sběrné středisko na Husově třídě</span></a><a class="card" href="jested.html"><b>Ještěd: stavba, která přežila rok 1968</b><span>Ještěd</span></a><a class="card" href="mrak.html"><b>Mrak: zbořená moderna</b><span>Soukenné náměstí</span></a></div></main></body></html>
