@@ -45,7 +45,6 @@ const Z = [
   h:'Od roku 1889 tu stála synagoga. Nacisté ji vypálili v listopadu 1938. V ulici sídlilo i gestapo a v roce 1945 tu popravovali lidi ve sklepě.',
   d:'Od roku 2000 stojí na místě synagogy krajská knihovna a nová modlitebna. Říká se jim Stavba smíření.',
   u:'Projdi se podél budovy a všímej si, kde se nová stavba dotýká starého místa.',
-  ar:['synagoga.html','Podívat se na synagogu v AR'],
   z:'Prázdno se nemusí zaplnit. Dílo ho může pojmenovat, aby se kolem něj nechodilo bez povšimnutí.', v:'prazdno', k:'Kresli kolem. Střed zůstane prázdný, ať děláš cokoli.',
   q:'Co v tobě zůstalo prázdné?',
   c:'Cestou si všímej domů, které zůstaly. Kdo je postavil a co tím chtěl říct?'},
@@ -129,27 +128,44 @@ const done=i=>{const o=ma(i);return !!o&&!!(o.t.trim()||o.s.length||FOTO[Z[i].id
 let tick=0;
 
 // DÍLA DO AR: soubory dila/<id>.glb (Android) a dila/<id>.usdz (iPhone), vyrábí je modely/ar_build.py.
-// V Rumjancevově a u Textilany (místa šoa a internace Romů) se volné sochy nenabízejí nebo jen tanečnice.
+// V Rumjancevově (synagoga) se jiná díla nenabízejí, u Textilany a U Obrázku jen klidná, viz TICHE.
 // misto = nabízí se jen tam; bez něj se dá postavit kamkoli. Malby přidávat jen se souhlasem autorky.
 const DILA=[
  {id:'radnice-1893',druh:'Stará fotka',misto:'namesti',n:'Stará a nová radnice, 1893',t:'Tahle fotka vznikla rok před tím, než starou radnici zbořili. Postav ji tam, kde stála.',a:'Franz Neumann, volné dílo, Wikimedia Commons',odkaz:'https://commons.wikimedia.org/wiki/File:Reichenberg-altes-neues-Rathaus_Liberec-nova-stara-radnice_1893.jpg'},
- {id:'synagoga',druh:'Synagoga',misto:'rumjancevova',n:'Synagoga, která tu stála',t:'Průsvitné okno se siluetou synagogy. Postav ho před knihovnu a chvíli se dívej skrz.',a:'Zastavení: orientační kresba, ne přesná podoba',odkaz:AR+'synagoga.html'},
+ {id:'synagoga-1911',druh:'Rok 1911',misto:'rumjancevova',n:'Café Post a synagoga, 1911',t:'Vpravo za kavárnou je vidět věž synagogy. Zkus najít místo, odkud byl obraz pořízený.',a:'Pohlednice, neznámý autor, volné dílo, Wikimedia Commons',odkaz:'https://commons.wikimedia.org/wiki/File:Reichenberg_-_Liberec._Café_Post_und_Synagoge_(01).jpg'},
+ {id:'synagoga-1910',druh:'Synagoga',misto:'rumjancevova',n:'Synagoga, kolem roku 1910',t:'Postav ji před dnešní knihovnu a chvíli se dívej na obě stavby najednou.',a:'Pohlednice, neznámý autor, volné dílo, Wikimedia Commons',odkaz:'https://commons.wikimedia.org/wiki/File:Reichenberger_synagoge.jpeg'},
  {id:'josef-ii',druh:'Zmizelá busta',misto:'sady',n:'Busta Josefa II.',t:'Stála tu od roku 1882. Za války ji roztavili, na podstavci proto zůstal jen obrys.',a:'Zastavení: orientační model podle busty Antona Brenka',odkaz:AR+'josef-ii.html'},
  {id:'tanecnice',druh:'Tanečnice',n:'Agathon Léonard: Tanečnice, kolem 1900',t:'Malá porcelánová figurka z manufaktury v Sèvres. Patřila k ozdobě slavnostního stolu. Tady je vyšší než ty.',a:'3D sken Smithsonian, Cooper Hewitt, CC0, velikost a povrch upravené',odkaz:'https://3d.si.edu/object/3d/figure-dancer:88de08dd-b8ab-470a-b987-ed6fe35def04'},
- {id:'prisera',druh:'Okřídlená příšera',n:'Klečící okřídlená příšera, Čína, 6. století',t:'Kamenný strážce s křídly. Koho nebo co by na tomhle místě hlídal?',a:'3D sken Smithsonian, National Museum of Asian Art, CC0, barva a velikost upravené',odkaz:'https://3d.si.edu/object/3d/kneeling-winged-monster%3A0dc68216-3651-44c7-99cf-18e5d4d1eb9f'}];
+ {id:'prisera',druh:'Okřídlená příšera',n:'Klečící okřídlená příšera, Čína, 6. století',t:'Kamenný strážce s křídly. Koho nebo co by na tomhle místě hlídal?',a:'3D sken Smithsonian, National Museum of Asian Art, CC0, barva a velikost upravené',odkaz:'https://3d.si.edu/object/3d/kneeling-winged-monster%3A0dc68216-3651-44c7-99cf-18e5d4d1eb9f'},
+ {id:'ram',druh:'Prázdný rám',n:'Prázdný rám',t:'Umění může být i jen to, že na něco ukážeš. Postav rám kolem toho, co má být vidět. Nebo do něj někoho pozvi.',a:'Zastavení'},
+ {id:'kreslo',druh:'Obří židle',n:'Židle z Anglie, kolem 1750, třikrát větší',t:'Je tak vysoká, že si na ni nesedneš. Komu by na tomhle místě patřila?',a:'3D sken Smithsonian, Cooper Hewitt, CC0, barva a velikost upravené',odkaz:'https://www.si.edu/object/chndm_2006-5-1'}];
+// co se na místě nabídne jako první, když tam není stará fotka ani zmizelá socha
+const PRVNI={jested:'ram',textilana:'tanecnice',nisa:'ram',palac:'kreslo',nemocnice:'tanecnice',prehrada:'ram',vila:'kreslo',zahrada:'prisera',koupaliste:'kreslo',obrazek:'ram'};
+const TICHE={textilana:['tanecnice','ram'],obrazek:['ram','tanecnice']};
 let prohlizec=0;
 
 // POSLECH: nahrávky patří do složky zvuky/ (mp3). Co je prázdné, to se v aplikaci neukáže.
 const POSLECH={prolog:'',playlist:''}; // prolog:'zvuky/prolog.mp3', playlist: odkaz na Spotify nebo YouTube
 const MISTA={};                        // MISTA.jested='zvuky/jested.mp3'
 const prehravac=(src,n)=>`<h2>${n}</h2><p>Nasaď si sluchátka. Nech si jedno ucho volné, když jdeš u silnice.</p><audio controls preload="none" src="${src}"></audio>`;
-const dilaPro=z=>DILA.filter(d=>d.misto?d.misto===z.id:z.id!=='rumjancevova'&&!(z.id==='textilana'&&d.id==='prisera')).sort((a,b)=>!!b.misto-!!a.misto);
+const dilaPro=z=>DILA.filter(d=>d.misto?d.misto===z.id:z.id!=='rumjancevova'&&(!TICHE[z.id]||TICHE[z.id].includes(d.id))).sort((a,b)=>(!!b.misto-!!a.misto)||((b.id===PRVNI[z.id])-(a.id===PRVNI[z.id])));
 
 // FOTKY: jen v telefonu, zmenšené na čtverec, každá pod vlastním klíčem. Filtry se počítají po bodech (funguje i ve starším Safari).
 const FK=id=>KEY+'-foto-'+id, FOTO={}, STARA={}, FS=720;
 const FILTRY=[['','Bez filtru'],['stara','Stará fotka'],['cb','Černobílá'],['zast','Fialová a žlutá'],['noc','Noc']];
 Z.forEach(z=>z.ff??=['','stara','cb','zast']);
-const nacti=src=>new Promise(ok=>{const m=new Image();m.onload=()=>ok(m);m.onerror=()=>ok(null);m.src=src});
+// STARÉ FOTKY v části Kdysi. Místní soubory jsou v dila/, ostatní si telefon načte z Wikimedia Commons (jen volná díla).
+const CM='https://commons.wikimedia.org/wiki/File:',TH='https://upload.wikimedia.org/wikipedia/commons/thumb/';
+const FOTKY={
+ namesti:['dila/radnice-1893.jpg','Stará a nová radnice, 1893. Franz Neumann, volné dílo.',CM+'Reichenberg-altes-neues-Rathaus_Liberec-nova-stara-radnice_1893.jpg'],
+ rumjancevova:['dila/synagoga-1910.jpg','Synagoga na pohlednici, kolem roku 1910. Volné dílo.',CM+'Reichenberger_synagoge.jpeg'],
+ jested:[TH+'8/8b/Star%C3%BD_Je%C5%A1t%C4%9Bd.jpg/960px-Star%C3%BD_Je%C5%A1t%C4%9Bd.jpg','Starý hotel na Ještědu, kolem roku 1961. V lednu 1963 vyhořel. Josef Jeništa, volné dílo.',CM+'Star%C3%BD_Je%C5%A1t%C4%9Bd.jpg'],
+ textilana:[TH+'3/39/Textilana_1923.jpg/960px-Textilana_1923.jpg','Závody Textilany v roce 1923. Volné dílo.',CM+'Textilana_1923.jpg'],
+ nisa:[TH+'7/7c/Reichenberg_1900.jpg/960px-Reichenberg_1900.jpg','Liberec kolem roku 1900. Volné dílo, Library of Congress.',CM+'Reichenberg_1900.jpg'],
+ prehrada:[TH+'6/6b/Diagram_of_the_Bohemian-German_Exhibition_in_Liberec%2C_1906.jpg/960px-Diagram_of_the_Bohemian-German_Exhibition_in_Liberec%2C_1906.jpg','Plán velké výstavy z roku 1906. Volné dílo.',CM+'Diagram_of_the_Bohemian-German_Exhibition_in_Liberec%2C_1906.jpg'],
+};
+Z.forEach(z=>{const f=FOTKY[z.id];if(f)z.foto={src:f[0],alt:f[1],popis:f[1],zdroj:f[2]}});
+const nacti=src=>new Promise(ok=>{const m=new Image();if(src.startsWith('http'))m.crossOrigin='anonymous';m.onload=()=>ok(m);m.onerror=()=>ok(null);m.src=src});
 const ctverec=m=>{const c=document.createElement('canvas'),d=Math.min(m.naturalWidth,m.naturalHeight);c.width=c.height=FS;
   c.getContext('2d').drawImage(m,(m.naturalWidth-d)/2,(m.naturalHeight-d)/2,d,d,0,0,FS,FS);return c};
 function sfiltrem(id,f){
@@ -203,7 +219,7 @@ function strokes(g,list,x,y,d,v='volne',i=-1){
   if(PODKLAD[v]&&!(i>=0&&FOTO[Z[i].id]))PODKLAD[v](g);
   if(v==='prazdno'){g.save();g.beginPath();g.rect(0,0,1000,1000);g.moveTo(715,500);g.arc(500,500,215,0,2*Math.PI,true);g.clip()}
   for(const s of list){g.strokeStyle=s.c;g.lineWidth=s.w;TAHY[v](g,s)}
-  if(v==='prazdno'){g.restore();g.setLineDash([4,20]);g.lineWidth=6;g.strokeStyle='#4c1d55';g.beginPath();g.arc(500,500,215,0,7);g.stroke()}
+  if(v==='prazdno')g.restore();if(v==='prazdno'&&(list.length||!(i>=0&&FOTO[Z[i].id]))){g.setLineDash([4,20]);g.lineWidth=6;g.strokeStyle='#4c1d55';g.beginPath();g.arc(500,500,215,0,7);g.stroke()}
   g.restore()}
 
 // Čára: před kostelem ztichne, za nemocnicí a za sochami se přetrhne, u Obrázku se přidají další
@@ -218,7 +234,7 @@ const LES=`<svg class="les" viewBox="0 0 720 150" aria-hidden="true">${[[30,95],
 function cesta(){
   const hot=Z.filter((_,i)=>done(i)).length, dal=Z.findIndex((_,i)=>!done(i)), R=132;
   const M=p=>'M'+p.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L');
-  app.innerHTML=`<header class="top uvod"><div class="w"><div class="nav"><span>Zastavení</span><a href="#dilo">Moje mapa</a></div>
+  app.innerHTML=`<header class="top uvod"><div class="w"><div class="nav"><span>Zastavení (testovací verze)</span><a href="#dilo">Moje mapa</a></div>
   <h1 tabindex="-1">Mapa vnitřní krajiny</h1>
   <p class="lead">${nb('Průvodce z Ještědu přes Liberec až k Obrázku. Co na čtrnácti místech bylo, co je tam dnes a jak by je šlo změnit.')}</p>
   <div class="act"><a class="btn" href="${dal<0?'#dilo':'#z'+(dal+1)}">${dal<0?'Podívat se na svou mapu':hot?'Pokračovat: '+nb(Z[dal].m):'Vyrazit z Ještědu'}</a></div>
@@ -236,7 +252,7 @@ function zastaveni(i){
   app.innerHTML=`<header class="top"><div class="w"><div class="nav"><a href="#cesta">Celá cesta</a><a href="${mapa}" target="_blank" rel="noopener">Ukázat na mapě</a></div>
   <div class="head"><div class="coin" aria-hidden="true">${i+1}</div><div><h1 tabindex="-1">${nb(z.m)}</h1><p>${nb(z.n)}</p></div></div></div></header>
   ${z.pribeh?`<section class="story"><div class="w"><p>${nb(z.pribeh)}</p></div></section>`:''}
-  <section class="kdysi"><div class="w"><h2>Kdysi</h2><p>${nb(z.h)}</p>${z.foto?`<figure><img src="${z.foto.src}" alt="${esc(z.foto.alt)}"><figcaption>${nb(z.foto.popis)} <a href="${z.foto.zdroj}" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>`:''}${z.ar?`<p><a href="${AR+z.ar[0]}" target="_blank" rel="noopener">${nb(z.ar[1])}</a></p>`:''}</div></section>
+  <section class="kdysi"><div class="w"><h2>Kdysi</h2><p>${nb(z.h)}</p>${z.foto?`<figure><img onerror="this.parentNode.hidden=true" src="${z.foto.src}" alt="${esc(z.foto.alt)}"><figcaption>${nb(z.foto.popis)} <a href="${z.foto.zdroj}" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>`:''}${z.ar?`<p><a href="${AR+z.ar[0]}" target="_blank" rel="noopener">${nb(z.ar[1])}</a></p>`:''}</div></section>
   ${MISTA[z.id]?`<section class="poslech"><div class="w">${prehravac(MISTA[z.id],'Poslechni si')}</div></section>`:''}
   <section><div class="w">${z.d?`<h2>Dnes</h2><p>${nb(z.d)}</p>`:''}<h2${z.d?' style="margin-top:26px"':''}>Čeho si všímat</h2><p class="ukol">${nb(z.u)}</p></div></section>
   ${z.ticho?`<section><div class="w"><svg class="timer" viewBox="0 0 100 100" role="img" aria-label="Minuta ticha"><circle cx="50" cy="50" r="46"/><circle class="run" id="run" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
@@ -279,7 +295,7 @@ function zastaveni(i){
   const kr=E('kresli');kr.open=!!o.s.length;kr.ontoggle=()=>stav();
   const ukaz=d=>{if(!prohlizec){prohlizec=1;const m=document.createElement('script');m.type='module';m.src='model-viewer.min.js';document.head.append(m)}
     E('ar').innerHTML=`<model-viewer src="dila/${d.id}.glb" ios-src="dila/${d.id}.usdz" alt="${esc(d.n)}" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto" camera-controls touch-action="pan-y" camera-orbit="25deg 82deg auto" shadow-intensity="1"><button slot="ar-button" class="btn">Postavit sem</button></model-viewer>`;
-    E('oDile').innerHTML=`<p class="ukol">${nb(d.n)}</p><p>${nb(d.t)}</p><p class="hint"><a href="${d.odkaz}" target="_blank" rel="noopener">${nb(d.a)}</a></p>`};
+    E('oDile').innerHTML=`<p class="ukol">${nb(d.n)}</p><p>${nb(d.t)}</p><p class="hint">${d.odkaz?`<a href="${d.odkaz}" target="_blank" rel="noopener">${nb(d.a)}</a>`:nb(d.a)}</p>`};
   ukaz(dilaPro(z)[0]);app.querySelectorAll('[data-d]').forEach((b,_,all)=>b.onclick=()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===b));ukaz(DILA.find(d=>d.id===b.dataset.d))});
   const stav=()=>{const F=!!FOTO[z.id],M=!!STARA[z.id]&&o.m!=null;E('fnastroje').hidden=!F;E('platno').hidden=E('fakce').hidden=!F&&!M&&!kr.open;E('pryc').hidden=!F;
     if(st0){st0.textContent=M?'Skrýt starou fotku':'Přidat starou fotku';E('prol').hidden=!(F&&M);if(M)E('mix').value=o.m}
@@ -376,7 +392,7 @@ function route(first){
 addEventListener('hashchange',()=>route());
 // fotky se načtou dřív, než se poprvé něco nakreslí
 Promise.all(Z.flatMap(z=>{let d=null;try{d=localStorage.getItem(FK(z.id))}catch(e){}
-  return[d&&nacti(d).then(m=>{if(m)FOTO[z.id]={c:ctverec(m)}}),z.foto&&nacti(z.foto.src).then(m=>{if(m)STARA[z.id]=ctverec(m)})]})).then(()=>route(true));
+  return[d&&nacti(d).then(m=>{if(m)FOTO[z.id]={c:ctverec(m)}}),z.foto&&Promise.race([nacti(z.foto.src),new Promise(ok=>setTimeout(ok,1200))]).then(m=>{if(m)STARA[z.id]=ctverec(m)})]})).then(()=>route(true));
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.zastaveniTest={fraze,slozit,hlasyMapy};
 }
