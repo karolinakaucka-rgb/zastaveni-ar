@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zastavení: mapa vnitřní krajiny</title>
-<meta name="claude:search" content="Aplikace do mobilu v češtině: procházka Libercem z Ještědu přes střed města ke kapli U Obrázku. Na čtrnácti zastaveních se člověk dívá ven, dovnitř a kreslí, jak by umění mohlo místo proměnit. Z kreseb vznikne mapa vlastní vnitřní krajiny. Fialová, žlutá, průvodce, skicák.">
+<meta name="claude:search" content="Aplikace do mobilu v češtině: procházka Libercem z Ještědu přes střed města ke kapli U Obrázku. Čtrnáct zastavení pod sebou ukazuje, co na místě bylo, co je tam dnes a jak by ho šlo změnit. Člověk kreslí a kresby zní. Z kreseb vznikne mapa vlastní vnitřní krajiny. Fialová, žlutá, průvodce, skicák.">
 <meta name="theme-color" content="#4c1d55">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikona.png">
@@ -68,9 +68,11 @@ textarea{width:100%;min-height:96px;font:inherit;color:var(--pl);background:#fff
 #out{width:100%;display:block;background:#fff;border:3px solid var(--pl)}
 .words{padding:0;list-style:none}.words li{padding:12px 0;border-top:1px solid var(--la)}.words p{margin:.2em 0;white-space:pre-line;overflow-wrap:anywhere}
 footer{background:var(--gr);color:#fff;padding-block:22px 34px;font-size:15px}
-.uvod{padding-bottom:0;overflow:hidden}.e2{overflow:hidden}.hora,.les{overflow:visible;display:block;width:100%;max-width:720px;margin:0 auto}
-.etapa h2{font-size:28px}.etapa p{margin:.4em 0}.etapa .path{margin-top:6px}
-.e0{background:var(--la)}.e1{background:var(--bg)}.e2{background:#dbe8d3;padding-bottom:0}
+.uvod{padding-bottom:0;overflow:hidden}.hora,.les{overflow:visible;display:block;width:100%;max-width:720px;margin:0 auto}
+.cesta{background:linear-gradient(var(--la),var(--bg) 30%,var(--bg) 62%,#dbe8d3 88%);padding-block:16px 0;overflow:hidden}
+.trasy{background:var(--gr);color:#fff;padding-block:10px 4px}.trasy a{display:inline-flex;align-items:center;min-height:32px}
+.kdysi{background:var(--li);padding-block:22px 14px}
+#out{max-width:460px;margin:0 auto}
 .dalsi{background:var(--la);margin-top:30px;padding-block:22px}.dalsi+.w .next{border:0;margin-top:0}
 @media(min-width:721px){.hora,.les{max-width:none;height:230px}}
 .ukol{font-weight:700;font-size:19px;line-height:1.35}
