@@ -233,7 +233,7 @@ const SP=(()=>{const N=2400,B=[];let L=0;for(let k=0;k<=N;k++){const u=k/N,R=520
   const dx=600-(Math.min(...kr(0))+Math.max(...kr(0)))/2,dy=600-(Math.min(...kr(1))+Math.max(...kr(1)))/2;B.forEach(b=>{b[0]+=dx;b[1]+=dy});
   return I.map((k,i)=>({x:B[k][0],y:B[k][1],cesta:i<13?B.slice(k,I[i+1]+1):[]}))})();
 function obraz(c,hraje=[]){
-  c.width=c.height=1200;const g=c.getContext('2d'),D=170;
+  c.width=c.height=1200;const g=c.getContext('2d'),D=146;
   g.fillStyle='#fff';g.fillRect(0,0,1200,1200);g.strokeStyle='#4c1d55';g.lineWidth=6;g.lineCap='round';
   SP.forEach(({cesta:p},i)=>{g.beginPath();p.forEach((q,k)=>{const u=k/p.length;
     if((i===2&&u>.6)||((i===7||i===11)&&u>.45&&u<.55)){g.moveTo(q[0],q[1]);return}k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()});
