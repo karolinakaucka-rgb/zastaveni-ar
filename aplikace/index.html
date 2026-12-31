@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zastavení: jak se dívat</title>
+<meta name="claude:search" content="Aplikace do mobilu v češtině: procházka Libercem po čtrnácti zastaveních, která učí dívat se na umění. Na každém místě je jeden způsob dívání, jedna otázka a kruh, do kterého se kreslí prstem. Z kruhů na čáře vznikne na konci vlastní dílo. Fialová, žlutá a bílá, průvodce, skicák.">
+<meta name="theme-color" content="#4c1d55">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikona.png">
+<link rel="icon" href="ikona.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Archivo:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--pl:#4c1d55;--gr:#184027;--li:#eff483;--la:#cdb4e8;--bg:#f6f5f1}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--pl);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,.c b{font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,8vw,52px);text-wrap:balance}h2{font-size:23px}
+h1:focus{outline:none}
+p{margin:.7em 0;max-width:62ch}
+a{color:inherit}
+.w{max-width:720px;margin:0 auto;padding-inline:20px}
+.top{background:var(--pl);color:#fff;padding-block:16px 30px}
+.nav{display:flex;align-items:center;min-height:44px;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:26px}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.top .lead{font-size:19px;margin-bottom:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:2px solid var(--gr);background:var(--gr);color:#fff;font:700 16px Archivo,Arial,sans-serif;border-radius:3px;cursor:pointer;text-decoration:none}
+.btn.s{background:none;color:var(--pl);border-color:var(--pl)}
+.top .btn{background:var(--li);border-color:var(--li);color:var(--pl)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--pl);outline-offset:3px}.top :focus-visible{outline-color:var(--li)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+/* cesta */
+.path{position:relative;list-style:none;margin:0 auto;padding:0;max-width:720px;height:1848px}
+.path svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.path path{fill:none;stroke:var(--pl);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.path li{position:absolute;left:0;right:0;height:132px}
+.c{position:absolute;top:22px;text-decoration:none;display:flex;align-items:center;gap:14px;width:0}
+.c.r{flex-direction:row-reverse;text-align:right}
+.k{position:relative;flex:none;width:88px;height:88px;margin-inline:-44px;border-radius:50%;background:#fff;border:3px solid var(--pl);display:grid;place-items:center;font:700 26px 'Bricolage Grotesque',Arial,sans-serif;overflow:hidden}
+.k canvas{position:absolute;inset:0;width:100%;height:100%}
+.done .k{background:var(--li)}
+.t{flex:none;width:min(48vw,330px);margin-inline:44px;font-size:14px;line-height:1.3}
+.t b{display:block;font-size:19px;margin-bottom:3px}
+.c:hover b{text-decoration:underline}
+/* zastavení */
+.head{display:flex;gap:18px;align-items:center}
+.coin{flex:none;width:72px;height:72px;border-radius:50%;background:var(--li);color:var(--pl);display:grid;place-items:center;font:700 30px 'Bricolage Grotesque',Arial,sans-serif}
+.head p{margin:.2em 0 0}
+section{padding-block:26px 4px}
+.story{background:var(--la);margin-top:0}.story p{font-size:19px;white-space:pre-line}
+.fact{background:var(--li);padding-block:20px;margin-top:26px}.fact p{margin:.4em 0}
+label{display:block;font-weight:700;font-size:19px;line-height:1.35;margin-bottom:10px}
+textarea{width:100%;min-height:96px;font:inherit;color:var(--pl);background:#fff;border:2px solid var(--pl);border-radius:3px;padding:10px 12px;resize:vertical}
+.draw{width:min(100%,460px);aspect-ratio:1;margin:16px auto;border-radius:50%;border:3px solid var(--pl);background:#fff;overflow:hidden}
+.draw canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;border-radius:50%}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tools .sw{width:44px;height:44px;border-radius:50%;border:4px solid var(--bg);box-shadow:0 0 0 1px var(--pl);padding:0;cursor:pointer}
+.tools .sw[aria-pressed=true]{box-shadow:0 0 0 4px var(--pl)}
+.tools .btn{min-height:44px;padding:6px 14px}.tools .btn[aria-pressed=true]{background:var(--pl);color:#fff}
+.timer{width:min(74vw,300px);margin:20px auto;display:block}
+.timer circle{fill:none;stroke:var(--la);stroke-width:3}.timer .run{stroke:var(--pl);transform:rotate(-90deg);transform-origin:50% 50%}
+.hint{font-size:15px}
+.next{border-top:3px solid var(--pl);margin-top:30px;padding-block:8px 40px}
+.next .act{justify-content:space-between}
+#out{width:100%;display:block;background:#fff;border:3px solid var(--pl)}
+.words{padding:0;list-style:none}.words li{padding:12px 0;border-top:1px solid var(--la)}.words p{margin:.2em 0;white-space:pre-line;overflow-wrap:anywhere}
+footer{background:var(--gr);color:#fff;padding-block:22px 34px;font-size:15px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<footer><div class="w"><p>Zastavení, Liberec. Autorka projektu Karolina Skálová. <a href="https://www.karolinaskalova.art/zastaveni">Celá mapa a projekt</a></p>
+<p>Kresby a slova zůstávají jen v tomto telefonu. Nikam se neposílají.</p></div></footer>
+<script src="zastaveni.js"></script>
+</body>
+</html>
