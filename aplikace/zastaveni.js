@@ -155,7 +155,8 @@ function zastaveni(i){
   ${z.jen?'':`<section><div class="w"><h2>Uvnitř</h2><label for="slova">${nb(z.q)}</label><textarea id="slova" maxlength="1500"></textarea></div></section>
   <section><div class="w"><h2>Proměna</h2><p>${nb(z.z)}</p><p class="ukol">${nb(z.k)}</p><div class="draw"><canvas id="pl" width="920" height="920" role="img" aria-label="Kruh na kreslení prstem nebo myší"></canvas></div>
   <div class="tools">${COL.map(([n,c],k)=>`<button class="sw" type="button" aria-label="${n}" aria-pressed="${!k}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
-  <div class="tools" style="margin-top:12px"><button class="btn s" type="button" data-w="10" aria-pressed="true">Tenká</button><button class="btn s" type="button" data-w="46" aria-pressed="false">Silná</button><button class="btn s" type="button" id="undo">Zpět o tah</button></div></div></section>`}
+  <div class="tools" style="margin-top:12px"><button class="btn s" type="button" data-w="10" aria-pressed="true">Tenká</button><button class="btn s" type="button" data-w="46" aria-pressed="false">Silná</button><button class="btn s" type="button" id="undo">Zpět o tah</button></div>
+  <div class="act" style="justify-content:center"><button class="btn" type="button" id="hraj">Zahrát kresbu</button></div><p class="hint" style="text-align:center;margin-inline:auto">Zapni si zvuk. Čím výš čára vede, tím vyšší tón. Každá barva je jiný nástroj.</p></div></section>`}
   <div class="w"><p class="hint" id="warn" ${trvale?'hidden':''}>Telefon teď neumí ukládat. Nezavírej aplikaci, kresby by se ztratily.</p>
   </div>${z.c?`<section class="dalsi"><div class="w"><h2>Cestou dál: ${nb(Z[i+1].m)}</h2><p>${nb(z.c)}</p><p><a href="${trasa(i,i+1)}" target="_blank" rel="noopener">Ukázat cestu v mapě</a></p></div></section>`:''}
   <div class="w"><div class="next"><div class="act"><a class="btn s" href="${i?'#z'+i:'#cesta'}">Předchozí</a><a class="btn" href="${dal}">${i<13?'Jsem na místě':'Podívat se na svou mapu'}</a></div></div></div>`;
@@ -165,47 +166,99 @@ function zastaveni(i){
         if(p===1){clearInterval(tick);b.disabled=false;b.textContent='Ještě minutu';say.textContent='Minuta uplynula.';o.klid=1;save()}},250)}}
   if(z.jen)return;
   const ta=document.getElementById('slova');ta.value=o.t;ta.oninput=()=>{o.t=ta.value;save()};
-  const c=document.getElementById('pl'),g=c.getContext('2d'),undo=document.getElementById('undo');
+  const c=document.getElementById('pl'),g=c.getContext('2d'),undo=document.getElementById('undo'),hr=document.getElementById('hraj');
   let col=COL[0][1],w=10,cur=null,pid;
-  const draw=()=>{g.clearRect(0,0,920,920);strokes(g,o.s,0,0,920);undo.disabled=!o.s.length};
+  const draw=()=>{g.clearRect(0,0,920,920);strokes(g,o.s,0,0,920);undo.disabled=hr.disabled=!o.s.length};
   const pt=e=>{const r=c.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*1000),Math.round((e.clientY-r.top)/r.height*1000)]};
-  c.onpointerdown=e=>{if(cur||e.button)return;pid=e.pointerId;c.setPointerCapture(pid);cur={c:col,w,p:pt(e)};o.s.push(cur);draw()};
+  c.onpointerdown=e=>{if(cur||e.button)return;pid=e.pointerId;stop();c.setPointerCapture(pid);cur={c:col,w,p:pt(e)};o.s.push(cur);draw()};
   c.onpointermove=e=>{if(!cur||e.pointerId!==pid)return;const [x,y]=pt(e),p=cur.p,n=p.length;
     if(Math.hypot(x-p[n-2],y-p[n-1])<4)return;p.push(x,y);draw()};
   c.onpointerup=c.onpointercancel=e=>{if(cur&&e.pointerId===pid){cur=null;save()}};
-  undo.onclick=()=>{o.s.pop();save();draw()};
+  hr.onclick=()=>hrat(hr,[{f:fraze(o.s),i}],2,t=>{draw();if(t===null)return;const x=Math.min(1,(t%SMYCKA)/SMYCKA)*920;g.strokeStyle='#4c1d55';g.lineWidth=4;g.beginPath();g.moveTo(x,0);g.lineTo(x,920);g.stroke()});
+  undo.onclick=()=>{stop();o.s.pop();save();draw()};
   const pick=(sel,f)=>app.querySelectorAll(sel).forEach((b,_,all)=>b.onclick=()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===b));f(b)});
   pick('[data-c]',b=>col=b.dataset.c);pick('[data-w]',b=>w=+b.dataset.w);
   draw();
 }
 
-function obraz(c){
-  // 14 kruhů na jedné čáře, formát na výšku
-  c.width=1200;c.height=1700;const g=c.getContext('2d'),D=250;
-  const P=[[210,190],[600,150],[980,230],[930,530],[560,460],[200,540],[240,860],[610,780],[990,860],[950,1190],[590,1110],[210,1200],[330,1510],[800,1500]];
-  g.fillStyle='#fff';g.fillRect(0,0,1200,1700);g.strokeStyle='#4c1d55';g.lineWidth=7;g.lineCap='round';
-  const line=p=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke()};
-  segs(i=>P[i][0],i=>P[i][1]).forEach(line);
-  [[1200,1300],[1200,1480],[1200,1640],[900,1700]].forEach(q=>line([q,P[13]]));
-  P.forEach(([x,y],i)=>{g.beginPath();g.arc(x,y,D/2,0,7);g.fillStyle='#fff';g.fill();
+// ZVUK: kresba se čte zleva doprava v 10 krocích (takt 5/4), výška čáry = výška tónu, barva = nástroj.
+// Všechny kresby sdílejí stejnou stupnici a takt, proto jdou libovolně vrstvit do kánonu, i od různých lidí.
+const KROKU=10, KROK=.27, SMYCKA=KROKU*KROK, STUPNICE=[0,3,5,7,10];
+const NASTROJ={'#4c1d55':['triangle',.5,1,2],'#2f7a4b':['sine',.9,.5,2],'#f0c419':['sine',1.1,2,2.76],'#c4553a':['square',.22,1,0],'#4f8fd1':['sine',1.5,1,3],'#cdb4e8':['triangle',1.2,2,0]};
+function fraze(list){
+  const kroky=Array.from({length:KROKU},()=>[]);
+  for(const t of list){const sum=Array(KROKU).fill(0),n=Array(KROKU).fill(0),p=t.p;
+    const add=(x,y)=>{const k=Math.max(0,Math.min(KROKU-1,Math.floor(x/1000*KROKU)));sum[k]+=y;n[k]++};
+    add(p[0],p[1]);
+    for(let i=2;i<p.length;i+=2){const c=Math.ceil(Math.abs(p[i]-p[i-2])/25)||1;for(let j=1;j<=c;j++)add(mix(p[i-2],p[i],j/c),mix(p[i-1],p[i+1],j/c))}
+    n.forEach((m,k)=>{if(!m)return;const st=Math.max(0,Math.min(12,Math.round((1-sum[k]/m/1000)*12)));
+      const jiz=kroky[k].findIndex(o=>o.st===st);if(jiz>=0)kroky[k].splice(jiz,1);
+      kroky[k].push({st,c:t.c,g:t.w>20?1.25:.9});if(kroky[k].length>3)kroky[k].shift()})}
+  return kroky}
+function ton(a,out,t,o,hl){
+  const [typ,dl,okt,cast]=NASTROJ[o.c]||NASTROJ['#4c1d55'], f=146.83*okt*2**(Math.floor(o.st/5)+STUPNICE[o.st%5]/12);
+  const hraj=(w,fr,v,d)=>{const s=a.createOscillator(),g=a.createGain();s.type=w;s.frequency.value=fr;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0004,t+d);s.connect(g).connect(out);s.start(t);s.stop(t+d+.02)};
+  const v=.13*hl*o.g*(typ==='square'?.4:1);hraj(typ,f,v,dl);if(cast)hraj('sine',f*cast,v*.25,dl*.5)}
+function buben(a,out,t,v){const s=a.createOscillator(),g=a.createGain();s.frequency.setValueAtTime(150,t);s.frequency.exponentialRampToValueAtTime(58,t+.09);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0004,t+.22);s.connect(g).connect(out);s.start(t);s.stop(t+.25)}
+const RYTMUS={0:.34,3:.18,6:.26,8:.16};
+// hlasy: [{f:fráze, i:číslo zastavení}]; každý vstoupí o smyčku později a zazní 4×, jako v kánonu
+function slozit(a,hlasy,opak,t0){
+  const m=a.createDynamicsCompressor(),v=a.createGain();v.gain.value=.9;m.connect(v).connect(a.destination);
+  const smycek=hlasy.length-1+opak;
+  for(let l=0;l<smycek;l++){const ticho=hlasy[l]&&!hlasy[l].f;
+    if(!ticho)for(const k in RYTMUS)buben(a,m,t0+l*SMYCKA+k*KROK,RYTMUS[k]);
+    hlasy.forEach((h,n)=>{const kolo=l-n;if(!h.f||kolo<0||kolo>=opak)return;
+      const hl=ticho?.45:[1,.8,.6,.4][kolo]??.4;h.f.forEach((x,k)=>x.forEach(o=>ton(a,m,t0+l*SMYCKA+k*KROK,o,hl)))})}
+  return smycek*SMYCKA}
+let zvuk=null;
+function stop(){if(!zvuk)return;const z=zvuk;zvuk=null;cancelAnimationFrame(z.raf);z.a.close().catch(()=>{});z.konec()}
+// b: tlačítko, krok(čas od začátku nebo null) kreslí průběh
+function hrat(b,hlasy,opak,krok){
+  if(zvuk&&zvuk.b===b){stop();return}
+  stop();const AC=window.AudioContext||window.webkitAudioContext,popis=b.textContent;
+  let a;try{a=new AC()}catch(e){b.textContent='Tenhle prohlížeč zvuk neumí';return}
+  a.resume();const t0=a.currentTime+.15,d=slozit(a,hlasy,opak,t0);
+  b.textContent='Zastavit';const z=zvuk={a,b,raf:0,konec(){b.textContent=popis;krok(null)}};
+  const f=()=>{if(zvuk!==z)return;const t=a.currentTime-t0;if(t>d+.8){stop();return}krok(Math.max(0,t));z.raf=requestAnimationFrame(f)};f()}
+const nakresleno=i=>!!(ma(i)&&ma(i).s.length);
+const hlasyMapy=()=>Z.map((z,i)=>({i,f:z.jen?null:nakresleno(i)?fraze(ma(i).s):0})).filter(h=>h.f||(h.f===null&&done(h.i)));
+
+// Spirála: začíná venku na Ještědu, uprostřed je Obrázek
+const SP=(()=>{const N=2400,B=[];let L=0;for(let k=0;k<=N;k++){const u=k/N,R=520*(1-u),t=-2.5+u*520/215*2*Math.PI,p=[R*Math.cos(t),R*Math.sin(t)];
+  if(k)L+=Math.hypot(p[0]-B[k-1][0],p[1]-B[k-1][1]);B.push([...p,L])}
+  // 13 kruhů stejně daleko od sebe, čtrnáctý přesně uprostřed
+  const I=Array.from({length:14},(_,i)=>i===13?N:B.findIndex(b=>b[2]>=(L-470)*i/12-1e-6)),kr=j=>I.map(k=>B[k][j]);
+  const dx=600-(Math.min(...kr(0))+Math.max(...kr(0)))/2,dy=600-(Math.min(...kr(1))+Math.max(...kr(1)))/2;B.forEach(b=>{b[0]+=dx;b[1]+=dy});
+  return I.map((k,i)=>({x:B[k][0],y:B[k][1],cesta:i<13?B.slice(k,I[i+1]+1):[]}))})();
+function obraz(c,hraje=[]){
+  c.width=c.height=1200;const g=c.getContext('2d'),D=170;
+  g.fillStyle='#fff';g.fillRect(0,0,1200,1200);g.strokeStyle='#4c1d55';g.lineWidth=6;g.lineCap='round';
+  SP.forEach(({cesta:p},i)=>{g.beginPath();p.forEach((q,k)=>{const u=k/p.length;
+    if((i===2&&u>.6)||((i===7||i===11)&&u>.45&&u<.55)){g.moveTo(q[0],q[1]);return}k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()});
+  SP.forEach(({x,y},i)=>{const hl=hraje.includes(i);g.beginPath();g.arc(x,y,D/2,0,7);g.fillStyle=hl?'#eff483':'#fff';g.fill();
     if(ma(i))strokes(g,ma(i).s,x-D/2,y-D/2,D);
-    g.beginPath();g.arc(x,y,D/2,0,7);g.stroke()});
+    g.beginPath();g.arc(x,y,D/2,0,7);g.lineWidth=hl?14:6;g.stroke();g.lineWidth=6});
 }
 function dilo(){
   const hot=Z.filter((_,i)=>done(i)).length, slova=Z.map((z,i)=>[z,ma(i)]).filter(([,o])=>o&&o.t.trim());
   app.innerHTML=`<header class="top"><div class="w"><div class="nav"><a href="#cesta">Celá cesta</a></div><h1 tabindex="-1">Moje vnitřní krajina</h1>
   <p class="lead">${nb(hot===14?'Cesta vedla z hory až k Obrázku. Tohle je mapa tvojí krajiny. Nikdo jiný takovou nemá.':hot?'Mapa vzniká postupně. I prázdná místa na ni patří.':'Mapa je zatím prázdná. První místo na tebe čeká na Ještědu.')}</p></div></header>
-  <section><div class="w"><canvas id="out" role="img" aria-label="Čára se čtrnácti kruhy a tvými kresbami"></canvas>
-  <div class="act"><button class="btn" id="png" type="button">Uložit obrázek</button><a class="btn s" href="#cesta">Zpět na cestu</a></div><div id="img"></div></div></section>
+  <section><div class="w"><canvas id="out" role="img" aria-label="Spirála se čtrnácti kruhy a tvými kresbami"></canvas>
+  ${Z.some((_,i)=>nakresleno(i))?`<div class="act"><button class="btn" id="hraj" type="button">Přehrát moji krajinu</button></div><p class="hint">${nb('Zapni si v telefonu zvuk. Kresby se přidávají jedna po druhé, od Ještědu na kraji spirály až k Obrázku uprostřed.')}</p>`:''}
+  <div class="act"><button class="btn s" id="png" type="button">Uložit obrázek</button><a class="btn s" href="#cesta">Zpět na cestu</a></div><div id="img"></div></div></section>
   ${slova.length?`<section><div class="w"><h2>Tvoje slova</h2><ul class="words">${slova.map(([z,o])=>`<li><b>${nb(z.n)}</b><p>${esc(o.t.trim())}</p></li>`).join('')}</ul></div></section>`:''}
   ${hot?'<section><div class="w"><h2>Začít znovu</h2><p>Smaže všechny kresby i slova v tomto telefonu.</p><div class="act" style="margin-bottom:34px"><button class="btn s" id="del" type="button">Smazat všechno</button></div></div></section>':''}`;
   const c=document.getElementById('out');obraz(c);
+  const hr=document.getElementById('hraj');if(hr)hr.onclick=()=>{const h=hlasyMapy();let posl='';
+    hrat(hr,h,4,t=>{const l=t===null?-1:Math.floor(t/SMYCKA),ted=l<0?[]:h.filter((_,n)=>l>=n&&l<n+4).map(x=>x.i),k=ted.join();if(k!==posl){posl=k;obraz(c,ted)}})};
   document.getElementById('png').onclick=()=>{const u=c.toDataURL('image/png'),a=document.createElement('a');a.href=u;a.download='moje-vnitrni-krajina.png';a.click();
     document.getElementById('img').innerHTML=`<p>Pokud se obrázek nestáhl sám, podrž na něm prst a zvol uložení.</p><img src="${u}" alt="Moje vnitřní krajina" style="max-width:100%;width:260px;border:1px solid">`};
-  const del=document.getElementById('del');if(del){let sure=0;del.onclick=()=>{if(!sure){sure=1;del.textContent='Opravdu smazat? Klepni ještě jednou';return}st={};save();dilo();scrollTo(0,0)}}
+  const del=document.getElementById('del');if(del){let sure=0;del.onclick=()=>{stop();if(!sure){sure=1;del.textContent='Opravdu smazat? Klepni ještě jednou';return}st={};save();dilo();scrollTo(0,0)}}
 }
 function route(first){
-  clearInterval(tick);
+  clearInterval(tick);stop();
   const h=location.hash.slice(1),m=/^z(\d+)$/.exec(h);
   if(m&&Z[m[1]-1])zastaveni(m[1]-1);else if(h==='dilo')dilo();else cesta();
   if(first!==true){scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true})}
@@ -213,4 +266,5 @@ function route(first){
 addEventListener('hashchange',()=>route());
 route(true);
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.zastaveniTest={fraze,slozit,hlasyMapy};
 }
