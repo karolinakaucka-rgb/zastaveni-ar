@@ -1,57 +1,92 @@
 // Obsah a chod aplikace. Texty zastavení se upravují jen v poli Z.
+// Pořadí = skutečná procházka z Ještědu k U Obrázku. id se nesmí měnit (drží se na něm uložené kresby), g = hledání v mapě, c = cestou k dalšímu místu.
+// Každé zastavení: d venku, q uvnitř, z + k proměna (jak umění mění místo a co nakreslit).
 // pribeh: vlastní text autorky k zastavení. Dokud je prázdný, v aplikaci se nic neukáže.
 // POZOR: repozitář je veřejný, patří sem jen texty schválené ke zveřejnění.
 {
 const AR = location.hostname.endsWith('github.io') ? '../' : 'https://karolinakaucka-rgb.github.io/zastaveni-ar/';
 const Z = [
- {n:'Nemusíš nic vědět', m:'Kalvárie U Obrázku', pribeh:'',
-  d:['Umění není zkouška. Než začneš přemýšlet, co něco znamená, řekni si, co opravdu vidíš: tvar, světlo, prasklinu, barvu.','Význam přijde potom. A může být tvůj.'],
-  q:'Vyjmenuj tři věci, které tu vidíš. Zatím bez vysvětlování.', k:'Nakresli jednu z nich. Jen obrys, jedním tahem.'},
- {n:'Z čeho to je', m:'Textilana', pribeh:'',
+ {id:'jested', g:'Ještěd, Liberec', n:'Nejdřív se rozhlédni', m:'Ještěd', pribeh:'',
+  d:['Umění není zkouška a nic nemusíš vědět předem. Vyjmenuj si tři věci, které odsud opravdu vidíš. Zatím bez vysvětlování.','Zblízka uvidíš detail, z dálky celek. Dole leží celá dnešní cesta: řeka, střed města a na druhé straně lesy, kam dojdeš.'],
+  f:'Věž pokračuje v tvaru hory. Navrhl ji Karel Hubáček. Skleněnou stěnu uvnitř vytvořili Jaroslava Brychtová a Stanislav Libenský. Na její jméno se často zapomíná.',
+  q:'Kdyby tohle byla krajina v tobě, co by v ní byla hora a co údolí?',
+  z:'Stavba může krajinu dokončit, nejen obsadit. Věž dala hoře tvar, podle kterého Liberec pozná každý.', k:'Nakresli obrys krajiny, kterou dnes máš v sobě. Stačí jedna čára.',
+  c:'Cestou dolů se město přibližuje. Všímej si, kdy se z obrazu pod tebou stane místo, ve kterém stojíš. Z Horního Hanychova můžeš kus sjet tramvají.'},
+ {id:'textilana', g:'Nádražní 120, Liberec', n:'Z čeho to je', m:'Textilana', pribeh:'',
   d:['Materiál mluví dřív než tvar. Kámen, látka, sklo nebo rez v nás vyvolají něco jiného, i kdyby měly stejnou podobu.','Najdi povrch, který láká k pohlazení. A jeden, na který by se ti sahat nechtělo.'],
   f:'Liberec zbohatl na látkách. Peníze z textilu zaplatily radnici, divadlo i muzeum.',
-  q:'Který materiál tady působí nejtěžší? Proč?', k:'Vyplň kruh povrchem, ne věcí. Vlákna, rýhy, zrna.'},
- {n:'Odkud jde světlo', m:'Nemocnice', pribeh:'',
-  d:['Světlo rozhoduje, co uvidíme první a co zůstane ve stínu. Malíři i fotografové jím vedou náš pohled.','Zůstaň venku a dívej se na okna. Které svítí? Které je tmavé?'],
-  q:'Jakou náladu tu dělá světlo právě teď?', k:'Nakresli jen stín. Světlo ať zůstane prázdné.'},
- {n:'Co tu chybí', m:'Rumjancevova', pribeh:'',
-  d:['Někdy je nejdůležitější to, co na místě není. I prázdno se dá číst: mezera v řadě domů, chybějící jméno, ticho.','Ptej se: co tu bylo, kdo to pamatuje a kdo o tom mlčí?'],
-  f:'Od roku 1889 tu stála synagoga. Nacisté ji vypálili v listopadu 1938. Dnes je na jejím místě krajská knihovna a nová synagoga.', ar:['synagoga.html','Podívat se na synagogu v AR'],
-  q:'Co ti na tomto místě chybí?', k:'Nakresli okolí toho, co chybí. Prázdné místo nech uprostřed.'},
- {n:'Kdo to zaplatil', m:'Liebiegův palác', pribeh:'',
-  d:['Za velkou částí umění stojí někdo, kdo si ho objednal. Chtěl potěšit, pomoct, pochlubit se, nebo všechno najednou.','Když znáš objednavatele, dílo tím neztratí krásu. Jen mu víc rozumíš.'],
-  f:'Liebiegové patřili k textilním podnikatelům, díky kterým Liberec v 19. století zbohatl.',
-  q:'Co by o sobě člověk, který tu bydlel, chtěl domem říct?', k:'Nakresli znak pro někoho, kdo pomohl tobě.'},
- {n:'Čára', m:'Lužická Nisa', pribeh:'',
+  q:'Co tě dnes tíží? Z jakého materiálu by to bylo?',
+  z:'Tvrdé místo se dá změnit měkkým materiálem. Látka na zábradlí nebo vlákno mezi sloupy, a člověk se zastaví.', k:'Utkej přes tohle místo látku. Vyplň kruh vlákny.',
+  c:'Jdi k vodě. Cestou sahej na zdi, zábradlí a kůru stromů. Řeka, ke které jdeš, zažila textilní továrny zblízka. Zničily ji a dnes se znovu čistí.'},
+ {id:'nisa', g:'Lužická Nisa, Liberec', n:'Čára', m:'Lužická Nisa', pribeh:'',
   d:['Čára je stopa pohybu. Pozná se z ní, jestli ruka spěchala, váhala, nebo tlačila.','Řeka je taky čára. Kreslí ji voda a pořád ji opravuje.'],
-  q:'Kdyby dnešní den byla čára, jaká by byla?', k:'Dívej se na vodu, ne na displej, a nech prst jet s proudem.'},
- {n:'Barva', m:'Botanická zahrada', pribeh:'',
-  d:['Barva působí rychleji než příběh. Nemá ale pevný význam: záleží na sousedech, na světle a na tom, co jsme s ní zažili.','Najdi jednu zelenou. Potom další, která je úplně jiná.'],
-  q:'Která barva tě tu zastavila? Co ti připomíná?', k:'Zaplň kruh jen barvami. Žádné tvary, žádné květiny.'},
- {n:'Kdo na obraze není', m:'Náměstí Dr. E. Beneše', pribeh:'',
+  q:'Kdyby dnešní den byl řeka, jak by tekl?',
+  z:'Umění může lidi přivést zpátky k vodě: cestou, zvukem nebo čárou nakreslenou na zem.', k:'Nakresli cestu, která by lidi přivedla blíž k řece.',
+  c:'Od řeky stoupáš do starého města. Zkus jít chvíli bez mluvení. Na dalším místě ho nebude potřeba.'},
+ {id:'kostel', g:'Kostel Nalezení svatého Kříže, Liberec', n:'Ticho', m:'Kostel Nalezení sv. Kříže', pribeh:'', ticho:1, jen:1,
+  d:['Některým věcem rozumíme, až když o nich nemluvíme.'],
+  c:'Po tichu přijde hluk náměstí. Poslouchej, kde přesně se to změní.'},
+ {id:'namesti', g:'náměstí Dr. E. Beneše, Liberec', n:'Kdo na obraze není', m:'Náměstí Dr. E. Beneše', pribeh:'',
   d:['Každé dílo někoho ukazuje a někoho vynechá. Náměstí taky. Mluví jmény, sochami a výzdobou.','Hledej, čí příběh je tu vidět. A potom, čí tu není.'],
   f:'Uprostřed náměstí stála od roku 1603 stará radnice. Zbořili ji v roce 1894 a její půdorys je vyznačený v dlažbě.', ar:['namesti.html','Proměny jmen náměstí v AR'],
-  q:'Kdo by tu měl mít své místo a nemá ho?', k:'Postav tomu člověku pomník. Může být malý.'},
- {n:'Proč sochy mizí', m:'Lidové sady a plot zoo', pribeh:'',
+  q:'Kdo má místo v tobě, i když tu není?',
+  z:'Náměstí mění jména, sochy i to, kdo na něm smí mluvit. Umění umí dát místo někomu, na koho se zapomnělo.', k:'Postav pomník někomu, kdo tu své místo nemá. Může být malý.',
+  c:'Je to jen kousek. Na náměstí šlo o to, kdo chybí. Teď půjdeš tam, kde chybí celý dům.'},
+ {id:'rumjancevova', g:'Rumjancevova, Liberec', n:'Co tu chybí', m:'Rumjancevova', pribeh:'',
+  d:['Někdy je nejdůležitější to, co na místě není. I prázdno se dá číst: mezera v řadě domů, chybějící jméno, ticho.','Ptej se: co tu bylo, kdo to pamatuje a kdo o tom mlčí?'],
+  f:'Od roku 1889 tu stála synagoga. Nacisté ji vypálili v listopadu 1938. Dnes je na jejím místě krajská knihovna a nová synagoga.', ar:['synagoga.html','Podívat se na synagogu v AR'],
+  q:'Co v tobě zůstalo prázdné?',
+  z:'Prázdno se nemusí zaplnit. Dílo ho může pojmenovat, aby se kolem něj nechodilo bez povšimnutí.', k:'Nakresli okolí toho, co chybí. Prázdné místo nech uprostřed.',
+  c:'Cestou si všímej domů, které zůstaly. Kdo je postavil a co tím chtěl říct?'},
+ {id:'palac', g:'Palác Liebieg, U Tiskárny 81, Liberec', n:'Kdo to zaplatil', m:'Liebiegův palác', pribeh:'',
+  d:['Za velkou částí umění stojí někdo, kdo si ho objednal. Chtěl potěšit, pomoct, pochlubit se, nebo všechno najednou.','Když znáš objednavatele, dílo tím neztratí krásu. Jen mu víc rozumíš.'],
+  f:'Liebiegové patřili k textilním podnikatelům, díky kterým Liberec v 19. století zbohatl.',
+  q:'Kdo otevřel dveře tobě, když to bylo potřeba?',
+  z:'Dům jedné bohaté rodiny je dnes po opravě otevřený lidem. Umění umí totéž: otevřít dveře, které byly zavřené.', k:'Nakresli dveře, kterými by sem mohl vejít kdokoli.',
+  c:'Od domu, kde se ukazovalo bohatství, jdeš k domu, kde na něm nezáleží. Sleduj, jak se cestou mění okna.'},
+ {id:'nemocnice', g:'Krajská nemocnice Liberec', n:'Odkud jde světlo', m:'Nemocnice', pribeh:'',
+  d:['Světlo rozhoduje, co uvidíme první a co zůstane ve stínu. Malíři i fotografové jím vedou náš pohled.','Zůstaň venku a dívej se na okna. Které svítí? Které je tmavé?'],
+  q:'Co ti svítí, když je těžko?',
+  z:'Světlo, barva a výhled mění, jak se někde cítíme. I malý obraz na chodbě může být pro někoho oknem ven.', k:'Nakresli, co by měl člověk vidět z okna.',
+  c:'Teď zpomal. Město končí u vody a tam se nikam nespěchá.'},
+ {id:'prehrada', g:'Harcovská přehrada, Liberec', n:'Dívej se pomalu', m:'Harcovská přehrada', pribeh:'', ticho:1,
+  d:['U obrazu většinou vydržíme jen chvilku. Přitom některé věci se ukážou, až když se přestaneme hýbat.','Vyber si jedno místo na hladině. Minutu se dívej jen tam.'],
+  q:'Co se v tobě ukáže, když se hladina uklidní?',
+  z:'Někdy stačí místo nechat být a jen na něj upozornit. I to je zásah do krajiny.', k:'Nakresli značku, která druhým řekne: tady se zastav.',
+  c:'Od vody stoupáš k lesu. Vyber si, čí oči si cestou půjčíš: dítěte, psa, architektky.'},
+ {id:'vila', g:'Wolkerova 258, Liberec', n:'Dívej se jako někdo jiný', m:'Liebiegova lesní vila', pribeh:'',
+  d:['Stejné dílo uvidí jinak dítě, architektka, uklízeč nebo pták. Žádný z těch pohledů není ten jediný správný.','Vyber si, čí oči si na chvíli půjčíš. A pak zkus pohled, který nepatří žádné roli.'],
+  f:'Letní sídlo si tu nechal v letech 1901 až 1906 postavit Heinrich Liebieg. Později tu bylo sanatorium. Vila je zavřená, dívej se jen zvenčí.',
+  q:'Kterou roli můžeš na chvíli odložit?',
+  z:'Prázdný dům je i pozvánka. Umění do něj může vstoupit jako první a ukázat, čím by ještě mohl být.', k:'Nakresli, co by ve vile mělo být, až se znovu otevře.',
+  c:'Jdeš zpátky mezi stromy k zahradě. Počítej, kolik různých zelených potkáš.'},
+ {id:'zahrada', g:'Botanická zahrada Liberec', n:'Barva', m:'Botanická zahrada', pribeh:'',
+  d:['Barva působí rychleji než příběh. Nemá ale pevný význam: záleží na sousedech, na světle a na tom, co jsme s ní zažili.','Najdi jednu zelenou. Potom další, která je úplně jiná.'],
+  q:'Jakou barvu má dnes tvoje nálada? Kde ji tu vidíš?',
+  z:'Zahrada je obraz, který se sám přemalovává. Kdo sází, mění místo i pro lidi, které nikdy nepotká.', k:'Zasaď barvu tam, kde ti ve městě chybí. Žádné tvary, jen barvy.',
+  c:'Lidové sady jsou hned vedle. U plotu zoo hledej stromy, které plotem prorostly a srostly s ním.'},
+ {id:'sady', g:'Zoo Liberec', n:'Proč sochy mizí', m:'Lidové sady a plot zoo', pribeh:'',
   d:['Pomník říká, na co chtěla určitá doba vzpomínat. Když se doba změní, socha najednou překáží.','I prázdný podstavec je zpráva.'],
   f:'Bustu Josefa II. z roku 1882 roztavili za války. Kameny z Jahnova pomníku leží v zoo u výběhu žiraf.', ar:['josef-ii.html','Postavit zmizelou bustu v AR'],
-  q:'Kdy je správné sochu odstranit? A co má zůstat po ní?', k:'Nakresli prázdný podstavec. Nech na něm to, co potřebuje klid.'},
- {n:'Dívej se jako někdo jiný', m:'Liebiegova lesní vila', pribeh:'',
-  d:['Stejné dílo uvidí jinak dítě, architektka, uklízeč nebo pták. Žádný z těch pohledů není ten jediný správný.','Vyber si, čí oči si na chvíli půjčíš. A pak zkus pohled, který nepatří žádné roli.'],
-  q:'Co vidí ten druhý a tobě to předtím uniklo?', k:'Nakresli vilu tak, jak by ji nakreslil on nebo ona.'},
- {n:'Dívej se pomalu', m:'Harcovská přehrada', pribeh:'', ticho:1,
-  d:['U obrazu většinou vydržíme jen chvilku. Přitom některé věci se ukážou, až když se přestaneme hýbat.','Vyber si jedno místo na hladině. Minutu se dívej jen tam.'],
-  q:'Co se objevilo až ke konci?', k:'Kresli zpaměti. Na vodu už se nedívej.'},
- {n:'Ticho', m:'Kostel Nalezení sv. Kříže', pribeh:'', ticho:1, jen:1,
-  d:['Některým věcem rozumíme, až když o nich nemluvíme.']},
- {n:'Odstup', m:'Ještěd', pribeh:'',
-  d:['Zblízka vidíš detail, z dálky celek. U obrazu udělej krok dozadu, tady se rozhlédni po městě.','Všimni si, jak věž pokračuje v tvaru hory. Stavba může krajinu dokončit, nejen obsadit.'],
-  f:'Ještěd navrhl Karel Hubáček. Skleněnou stěnu uvnitř vytvořili Jaroslava Brychtová a Stanislav Libenský. Na její jméno se často zapomíná.',
-  q:'Co je vidět odsud, co dole není?', k:'Nakresli celý Liberec nejvýš pěti čarami.'},
- {n:'Teď ty', m:'Lesní koupaliště a sauna', pribeh:'',
+  q:'Co už můžeš sundat ze svého podstavce?',
+  z:'Po soše nemusí přijít další socha. Může to být strom, lavička, jméno nebo volné místo.', k:'Dej na prázdný podstavec něco nového.',
+  c:'Sochy zůstávají za tebou a začíná les. Cestou zvedni ze země jednu věc, která tě zaujme. Budeš ji potřebovat.'},
+ {id:'koupaliste', g:'Lesní koupaliště Liberec', n:'Zkus to rukama', m:'Lesní koupaliště', pribeh:'',
   d:['Umění nejlíp porozumíš, když ho zkusíš udělat. Nemusí být krásné a nemusí vydržet.','Polož na zem něco z toho, co tu leží: větev, šišku, kámen. Někdo další může přidat svoje. Pak to tu nech.'],
-  q:'Co tu necháváš?', k:'Nakresli to, co odkládáš, nebo to, co si neseš dál.'}
+  f:'Koupaliště z let 1937 až 1940 v roce 2010 vyhořelo. Lidé ho svépomocí obnovili.',
+  q:'Co tu necháváš?',
+  z:'Místu, které shořelo, vrátili život lidé společně. Změna může začít i jedním kamenem položeným na zem.', k:'Nakresli, co ze země vyrostlo pod tvýma rukama.',
+  c:'Poslední kus vede k místu, kam lidé chodili děkovat. Přemýšlej cestou, co si z dneška odneseš.'},
+ {id:'obrazek', g:'Kaple U Obrázku, Ruprechtice, Liberec', n:'Jeden malý obrázek', m:'Kalvárie U Obrázku', pribeh:'',
+  d:['Tohle místo dostalo jméno po obrázku na kousku plechu, který sem někdo neznámý dal. Nemusel být slavný ani dokonalý. Stačilo, že ho někdo potřeboval udělat.','Možná je umění hlavně tohle: něco se nám stane a my po tom necháme stopu pro druhé.'],
+  f:'Kalvárii u studánky postavil v roce 1807 ruprechtický rychtář Georg Weber jako dík za uzdravení. Kapli z roku 1907 zaplatila jeho pravnučka Antonie Wildnerová. Po odsunu místo chátralo, znovu vysvěcené bylo v roce 1998.',
+  q:'Za co tu dnes chceš poděkovat?',
+  z:'Jeden malý obrázek změnil kus lesa v místo, kam lidé začali chodit pro naději.', k:'Nakresli svůj malý obrázek pro tohle místo.'}
 ];
+const ETAPY=[
+ {od:0,do:2,n:'Z hory k řece',t:'Začínáš výhledem a scházíš do údolí. Nejdelší kus cesty, z Horního Hanychova jezdí do města tramvaj.'},
+ {od:3,do:7,n:'Středem města',t:'Ticho, náměstí a to, co ve městě zůstalo i co z něj zmizelo. Zastavení jsou blízko u sebe.'},
+ {od:8,do:13,n:'Do lesa k Obrázku',t:'Od vody přes zahradu a Lidové sady do Ruprechtic. Tady už hlavně tvoříš.'}];
 const COL=[['Fialová','#4c1d55'],['Zelená','#2f7a4b'],['Žlutá','#f0c419'],['Cihlová','#c4553a'],['Modrá','#4f8fd1'],['Levandulová','#cdb4e8']];
 const KEY='zastaveni-aplikace-1', app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -59,10 +94,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nb=s=>esc(s).replace(/(^|[\s(])([vskzouaiVSKZOUAI]) (?=\S)/g,'$1$2\u00a0');
 let st={}, trvale=true;
 try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const get=i=>st[i]||(st[i]={t:'',s:[]});
+// první verze ukládala podle pořadí
+const STARE=['obrazek','textilana','nemocnice','rumjancevova','palac','nisa','zahrada','namesti','sady','vila','prehrada','kostel','jested','koupaliste'];
+STARE.forEach((id,i)=>{if(st[i]){if(!st[id])st[id]=st[i];delete st[i]}});
+const ma=i=>st[Z[i].id], get=i=>ma(i)||(st[Z[i].id]={t:'',s:[]});
+const q=x=>encodeURIComponent(x), trasa=(a,b)=>{const m=Z.slice(a+1,b).map(z=>z.g).join('|');
+  return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+q(Z[a].g)+'&destination='+q(Z[b].g)+(m?'&waypoints='+q(m):'')};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));trvale=true}catch(e){trvale=false}
   const w=document.getElementById('warn');if(w)w.hidden=trvale};
-const done=i=>{const o=st[i];return !!o&&!!(o.t.trim()||o.s.length||(Z[i].jen&&o.klid))};
+const done=i=>{const o=ma(i);return !!o&&!!(o.t.trim()||o.s.length||(Z[i].jen&&o.klid))};
 let tick=0;
 
 // tahy jsou uložené v souřadnicích 0–1000, kreslí se do libovolné velikosti
@@ -74,47 +114,51 @@ function strokes(g,list,x,y,d){
     for(let i=2;i<s.p.length;i+=2)g.lineTo(s.p[i],s.p[i+1]);g.stroke()}
   g.restore()}
 
-// Čára: po 3, 7 a 9 se přetrhne, u 11 a 12 zmizí, u 13 začne znovu, ke 14 se přidají další
-const X=[24,70,30,74,26,62,22,72,28,70,64,66,30,68];
-function segs(px,py){
-  const out=[],cut=[2,6,8],mix=(a,b,t)=>a+(b-a)*t;
-  const curve=(i,a,b)=>{const p=[];for(let k=0;k<=24;k++){const t=mix(a,b,k/24),e=t*t*(3-2*t);p.push([mix(px(i),px(i+1),e),mix(py(i),py(i+1),t)])}return p};
-  for(let i=0;i<13;i++){if(i===10||i===11)continue;
-    if(i===9){out.push(curve(i,0,.62));continue}
-    if(cut.includes(i)){out.push(curve(i,0,.44),curve(i,.58,1))}else out.push(curve(i,0,1))}
-  return out}
+// Čára: před kostelem ztichne, za nemocnicí a za sochami se přetrhne, u Obrázku se přidají další
+const X=[30,70,28, 66,30,70,28,68, 30,70,28,72,30,68];
+const mix=(a,b,t)=>a+(b-a)*t;
+const curve=(A,B,a,b)=>{const p=[];for(let k=0;k<=24;k++){const t=mix(a,b,k/24),e=t*t*(3-2*t);p.push([mix(A[0],B[0],e),mix(A[1],B[1],t)])}return p};
+const usek=(i,A,B)=>i===2?[curve(A,B,0,.55)]:i===7||i===11?[curve(A,B,0,.44),curve(A,B,.58,1)]:[curve(A,B,0,1)];
+const segs=(px,py)=>Z.slice(1).flatMap((_,i)=>usek(i,[px(i),py(i)],[px(i+1),py(i+1)]));
 
+const HORA=`<svg class="hora" viewBox="0 0 720 210" aria-hidden="true"><path fill="#6b3a75" d="M-900 210V170H0Q120 120 215 128T400 60Q450 56 500 96T720 150H1620V210Z"/><path fill="#cdb4e8" d="M0 210Q150 168 290 164Q372 142 400 60Q434 144 520 168T720 210Z"/><path fill="#f6f5f1" d="M368 116Q393 86 397 40H405Q409 86 434 116Z"/><path stroke="#f6f5f1" stroke-width="3" d="M401 42V6"/><path stroke="#4c1d55" stroke-width="3" d="M383 100H419"/><path d="M401 118C396 160 300 168 216 210" fill="none" stroke="#4c1d55" stroke-width="3"/></svg>`;
+const LES=`<svg class="les" viewBox="0 0 720 150" aria-hidden="true">${[[30,95],[88,70],[150,100],[214,62],[270,92],[560,66],[618,98],[676,74]].map(([x,y])=>`<path fill="#2f7a4b" d="M${x} ${y-58}Q${x+12} ${y} ${x+34} ${y+55}H${x-34}Q${x-12} ${y} ${x} ${y-58}Z"/>`).join('')}<path fill="#fff" d="M372 150V82H468V150Z"/><path fill="#4c1d55" d="M362 84Q372 44 420 34Q468 44 478 84ZM408 150V116Q420 102 432 116V150Z"/><path stroke="#4c1d55" stroke-width="4" d="M420 36V8M411 17H429"/><path fill="#184027" d="M-900 150V138H0Q360 122 720 138H1620V150Z"/></svg>`;
 function cesta(){
-  const hot=Z.filter((_,i)=>done(i)).length, dal=Z.findIndex((_,i)=>!done(i));
-  const H=1848,R=132,py=i=>i*R+66;
-  let d=segs(i=>X[i],py).map(p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')).join('');
-  d+=[[100,-60],[100,-10],[100,45],[0,62]].map(([x,o])=>`M${x} ${py(13)+o}Q${(x+X[13])/2} ${py(13)+o*1.3} ${X[13]} ${py(13)}`).join('');
-  app.innerHTML=`<header class="top"><div class="w"><div class="nav"><span>Zastavení</span><a href="#dilo">Moje dílo</a></div>
-  <h1 tabindex="-1">Jak rozumět umění? Zastav se.</h1>
-  <p class="lead">${nb('Čtrnáct míst v Liberci, čtrnáct způsobů, jak se dívat. Do každého kruhu něco nakreslíš a z kruhů vznikne tvoje dílo.')}</p>
-  <div class="act" style="margin-bottom:0"><a class="btn" href="${dal<0?'#dilo':'#z'+(dal+1)}">${dal<0?'Podívat se na své dílo':hot?'Pokračovat: '+nb(Z[dal].n):'Začít cestu'}</a></div>
-  ${hot?`<p>Hotovo ${hot} ze 14</p>`:''}</div></header>
-  <ol class="path" style="margin-block:14px 20px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>
-  ${Z.map((z,i)=>`<li style="top:${i*R}px"><a class="c ${X[i]>=50?'r':''} ${done(i)?'done':''}" style="left:${X[i]}%" href="#z${i+1}"><span class="k">${done(i)&&st[i].s.length?`<canvas width="176" height="176" data-i="${i}"></canvas>`:i+1}</span><span class="t"><b>${nb(z.n)}</b>${nb(z.m)}${done(i)?' (hotovo)':''}</span></a></li>`).join('')}</ol>`;
-  app.querySelectorAll('canvas[data-i]').forEach(c=>{const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,176,176);strokes(g,st[c.dataset.i].s,0,0,176)});
+  const hot=Z.filter((_,i)=>done(i)).length, dal=Z.findIndex((_,i)=>!done(i)), R=132;
+  const M=p=>'M'+p.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L');
+  app.innerHTML=`<header class="top uvod"><div class="w"><div class="nav"><span>Zastavení</span><a href="#dilo">Moje mapa</a></div>
+  <h1 tabindex="-1">Mapa vnitřní krajiny</h1>
+  <p class="lead">${nb('Procházka z Ještědu přes Liberec až k Obrázku. Na čtrnácti místech zjistíš, co s tebou dělá krajina a jak ji umění dokáže proměnit.')}</p>
+  <div class="act"><a class="btn" href="${dal<0?'#dilo':'#z'+(dal+1)}">${dal<0?'Podívat se na svou mapu':hot?'Pokračovat: '+nb(Z[dal].m):'Vyrazit z Ještědu'}</a></div>
+  <p class="hint">${hot?`Hotovo ${hot} ze 14.`:nb('Nahoru v sezoně jezdí autobus 79 od tramvaje v Horním Hanychově. Jízdní řád si předem ověř.')}</p></div>${HORA}</header>
+  ${ETAPY.map((e,k)=>{const L=Z.slice(e.od,e.do+1),n=L.length,H=n*R,P=j=>[X[e.od+j],j*R+66];
+    let d=L.slice(1).flatMap((_,j)=>usek(e.od+j,P(j),P(j+1))).map(M).join('');
+    if(k===2)d+=M(curve([50,-20],P(0),.45,1));
+    if(k<2)d+=M(curve(P(n-1),[50,H],0,1));
+    if(k===2)d+=[-60,-8,48].map(o=>`M100 ${P(n-1)[1]+o}Q84 ${P(n-1)[1]+o*1.4} ${P(n-1).join(' ')}`).join('');
+    return `<section class="etapa e${k}"><div class="w"><h2>${nb(e.n)}</h2><p>${nb(e.t)}</p><p><a href="${trasa(e.od,e.do)}" target="_blank" rel="noopener">Trasa etapy v mapě</a></p></div>
+    <ol class="path" start="${e.od+1}" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>
+    ${L.map((z,j)=>{const i=e.od+j;return `<li style="top:${j*R}px"><a class="c ${X[i]>=50?'r':''} ${done(i)?'done':''}" style="left:${X[i]}%" href="#z${i+1}"><span class="k">${done(i)&&ma(i).s.length?`<canvas width="176" height="176" data-i="${i}"></canvas>`:i+1}</span><span class="t"><b>${nb(z.m)}</b>${nb(z.n)}${done(i)?' (hotovo)':''}</span></a></li>`}).join('')}</ol>${k===2?LES:''}</section>`}).join('')}`;
+  app.querySelectorAll('canvas[data-i]').forEach(c=>{const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,176,176);strokes(g,ma(+c.dataset.i).s,0,0,176)});
 }
 
 function zastaveni(i){
   const z=Z[i], o=get(i), dal=i<13?'#z'+(i+2):'#dilo';
-  const mapa='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(z.m.replace(' a plot zoo','').replace(' a sauna','')+', Liberec');
+  const mapa='https://www.google.com/maps/search/?api=1&query='+q(z.g);
   app.innerHTML=`<header class="top"><div class="w"><div class="nav"><a href="#cesta">Celá cesta</a><a href="${mapa}" target="_blank" rel="noopener">Ukázat na mapě</a></div>
   <div class="head"><div class="coin" aria-hidden="true">${i+1}</div><div><h1 tabindex="-1">${nb(z.n)}</h1><p>${nb(z.m)}</p></div></div></div></header>
   ${z.pribeh?`<section class="story"><div class="w"><p>${nb(z.pribeh)}</p></div></section>`:''}
-  <section><div class="w">${z.d.map(p=>`<p>${nb(p)}</p>`).join('')}</div></section>
+  <section><div class="w">${z.jen?'':'<h2>Venku</h2>'}${z.d.map(p=>`<p>${nb(p)}</p>`).join('')}</div></section>
   ${z.ticho?`<section><div class="w"><svg class="timer" viewBox="0 0 100 100" role="img" aria-label="Minuta ticha"><circle cx="50" cy="50" r="46"/><circle class="run" id="run" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
     <div class="act" style="justify-content:center"><button class="btn" id="go" type="button">Začít minutu</button></div><p class="hint" id="say" role="status" style="text-align:center;margin-inline:auto">${o.klid?'Minuta tu už jednou proběhla.':''}</p></div></section>`:''}
   ${z.f||z.ar?`<div class="fact"><div class="w"><h2>O tomto místě</h2>${z.f?`<p>${nb(z.f)}</p>`:''}${z.ar?`<p><a href="${AR+z.ar[0]}" target="_blank" rel="noopener">${nb(z.ar[1])}</a></p>`:''}</div></div>`:''}
-  ${z.jen?'':`<section><div class="w"><label for="slova">${nb(z.q)}</label><textarea id="slova" maxlength="1500"></textarea></div></section>
-  <section><div class="w"><h2>${nb(z.k)}</h2><div class="draw"><canvas id="pl" width="920" height="920" role="img" aria-label="Kruh na kreslení prstem nebo myší"></canvas></div>
+  ${z.jen?'':`<section><div class="w"><h2>Uvnitř</h2><label for="slova">${nb(z.q)}</label><textarea id="slova" maxlength="1500"></textarea></div></section>
+  <section><div class="w"><h2>Proměna</h2><p>${nb(z.z)}</p><p class="ukol">${nb(z.k)}</p><div class="draw"><canvas id="pl" width="920" height="920" role="img" aria-label="Kruh na kreslení prstem nebo myší"></canvas></div>
   <div class="tools">${COL.map(([n,c],k)=>`<button class="sw" type="button" aria-label="${n}" aria-pressed="${!k}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
   <div class="tools" style="margin-top:12px"><button class="btn s" type="button" data-w="10" aria-pressed="true">Tenká</button><button class="btn s" type="button" data-w="46" aria-pressed="false">Silná</button><button class="btn s" type="button" id="undo">Zpět o tah</button></div></div></section>`}
   <div class="w"><p class="hint" id="warn" ${trvale?'hidden':''}>Telefon teď neumí ukládat. Nezavírej aplikaci, kresby by se ztratily.</p>
-  <div class="next"><div class="act"><a class="btn s" href="${i?'#z'+i:'#cesta'}">Předchozí</a><a class="btn" href="${dal}">${i<13?'Další zastavení':'Podívat se na své dílo'}</a></div></div></div>`;
+  </div>${z.c?`<section class="dalsi"><div class="w"><h2>Cestou dál: ${nb(Z[i+1].m)}</h2><p>${nb(z.c)}</p><p><a href="${trasa(i,i+1)}" target="_blank" rel="noopener">Ukázat cestu v mapě</a></p></div></section>`:''}
+  <div class="w"><div class="next"><div class="act"><a class="btn s" href="${i?'#z'+i:'#cesta'}">Předchozí</a><a class="btn" href="${dal}">${i<13?'Jsem na místě':'Podívat se na svou mapu'}</a></div></div></div>`;
   if(z.ticho){const b=document.getElementById('go'),r=document.getElementById('run'),say=document.getElementById('say');
     b.onclick=()=>{const t0=Date.now();b.disabled=true;say.textContent='Teď jen buď.';clearInterval(tick);
       tick=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/60000);r.setAttribute('stroke-dashoffset',100-100*p);
@@ -144,20 +188,20 @@ function obraz(c){
   segs(i=>P[i][0],i=>P[i][1]).forEach(line);
   [[1200,1300],[1200,1480],[1200,1640],[900,1700]].forEach(q=>line([q,P[13]]));
   P.forEach(([x,y],i)=>{g.beginPath();g.arc(x,y,D/2,0,7);g.fillStyle='#fff';g.fill();
-    if(st[i])strokes(g,st[i].s,x-D/2,y-D/2,D);
+    if(ma(i))strokes(g,ma(i).s,x-D/2,y-D/2,D);
     g.beginPath();g.arc(x,y,D/2,0,7);g.stroke()});
 }
 function dilo(){
-  const hot=Z.filter((_,i)=>done(i)).length, slova=Z.map((z,i)=>[z,st[i]]).filter(([,o])=>o&&o.t.trim());
-  app.innerHTML=`<header class="top"><div class="w"><div class="nav"><a href="#cesta">Celá cesta</a></div><h1 tabindex="-1">Moje dílo</h1>
-  <p class="lead">${nb(hot===14?'Čtrnáct zastavení je za tebou. Tohle je tvůj pohled na Liberec. Nikdo jiný ho nemá.':hot?'Vzniká postupně. I prázdné kruhy k němu patří.':'Zatím jsou kruhy prázdné. První na tebe čeká u kalvárie.')}</p></div></header>
+  const hot=Z.filter((_,i)=>done(i)).length, slova=Z.map((z,i)=>[z,ma(i)]).filter(([,o])=>o&&o.t.trim());
+  app.innerHTML=`<header class="top"><div class="w"><div class="nav"><a href="#cesta">Celá cesta</a></div><h1 tabindex="-1">Moje vnitřní krajina</h1>
+  <p class="lead">${nb(hot===14?'Cesta vedla z hory až k Obrázku. Tohle je mapa tvojí krajiny. Nikdo jiný takovou nemá.':hot?'Mapa vzniká postupně. I prázdná místa na ni patří.':'Mapa je zatím prázdná. První místo na tebe čeká na Ještědu.')}</p></div></header>
   <section><div class="w"><canvas id="out" role="img" aria-label="Čára se čtrnácti kruhy a tvými kresbami"></canvas>
   <div class="act"><button class="btn" id="png" type="button">Uložit obrázek</button><a class="btn s" href="#cesta">Zpět na cestu</a></div><div id="img"></div></div></section>
   ${slova.length?`<section><div class="w"><h2>Tvoje slova</h2><ul class="words">${slova.map(([z,o])=>`<li><b>${nb(z.n)}</b><p>${esc(o.t.trim())}</p></li>`).join('')}</ul></div></section>`:''}
   ${hot?'<section><div class="w"><h2>Začít znovu</h2><p>Smaže všechny kresby i slova v tomto telefonu.</p><div class="act" style="margin-bottom:34px"><button class="btn s" id="del" type="button">Smazat všechno</button></div></div></section>':''}`;
   const c=document.getElementById('out');obraz(c);
-  document.getElementById('png').onclick=()=>{const u=c.toDataURL('image/png'),a=document.createElement('a');a.href=u;a.download='moje-zastaveni.png';a.click();
-    document.getElementById('img').innerHTML=`<p>Pokud se obrázek nestáhl sám, podrž na něm prst a zvol uložení.</p><img src="${u}" alt="Moje dílo" style="max-width:100%;width:260px;border:1px solid">`};
+  document.getElementById('png').onclick=()=>{const u=c.toDataURL('image/png'),a=document.createElement('a');a.href=u;a.download='moje-vnitrni-krajina.png';a.click();
+    document.getElementById('img').innerHTML=`<p>Pokud se obrázek nestáhl sám, podrž na něm prst a zvol uložení.</p><img src="${u}" alt="Moje vnitřní krajina" style="max-width:100%;width:260px;border:1px solid">`};
   const del=document.getElementById('del');if(del){let sure=0;del.onclick=()=>{if(!sure){sure=1;del.textContent='Opravdu smazat? Klepni ještě jednou';return}st={};save();dilo();scrollTo(0,0)}}
 }
 function route(first){
