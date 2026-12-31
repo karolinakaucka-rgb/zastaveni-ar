@@ -129,17 +129,21 @@ const done=i=>{const o=ma(i);return !!o&&!!(o.t.trim()||o.s.length||FOTO[Z[i].id
 let tick=0;
 
 // DÍLA DO AR: soubory dila/<id>.glb (Android) a dila/<id>.usdz (iPhone), vyrábí je modely/ar_build.py.
+// V Rumjancevově a u Textilany (místa šoa a internace Romů) se volné sochy nenabízejí nebo jen tanečnice.
 // misto = nabízí se jen tam; bez něj se dá postavit kamkoli. Malby přidávat jen se souhlasem autorky.
 const DILA=[
  {id:'radnice-1893',druh:'Stará fotka',misto:'namesti',n:'Stará a nová radnice, 1893',t:'Tahle fotka vznikla rok před tím, než starou radnici zbořili. Postav ji tam, kde stála.',a:'Franz Neumann, volné dílo, Wikimedia Commons',odkaz:'https://commons.wikimedia.org/wiki/File:Reichenberg-altes-neues-Rathaus_Liberec-nova-stara-radnice_1893.jpg'},
- {id:'wissant',druh:'Socha',n:'Auguste Rodin: hlava Pierra de Wissant',t:'Rodin ji vytvořil v roce 1886 pro sousoší Občané z Calais. Tady je zvětšená na dva a půl metru a žlutá.',a:'3D sken Cleveland Museum of Art, CC0, barva a velikost upravené',odkaz:'https://commons.wikimedia.org/wiki/File:1917.722_Heroic_Head_of_Pierre_de_Wissant_-_3D_model.stl'}];
+ {id:'synagoga',druh:'Synagoga',misto:'rumjancevova',n:'Synagoga, která tu stála',t:'Průsvitné okno se siluetou synagogy. Postav ho před knihovnu a chvíli se dívej skrz.',a:'Zastavení: orientační kresba, ne přesná podoba',odkaz:AR+'synagoga.html'},
+ {id:'josef-ii',druh:'Zmizelá busta',misto:'sady',n:'Busta Josefa II.',t:'Stála tu od roku 1882. Za války ji roztavili, na podstavci proto zůstal jen obrys.',a:'Zastavení: orientační model podle busty Antona Brenka',odkaz:AR+'josef-ii.html'},
+ {id:'tanecnice',druh:'Tanečnice',n:'Agathon Léonard: Tanečnice, kolem 1900',t:'Malá porcelánová figurka z manufaktury v Sèvres. Patřila k ozdobě slavnostního stolu. Tady je vyšší než ty.',a:'3D sken Smithsonian, Cooper Hewitt, CC0, velikost a povrch upravené',odkaz:'https://3d.si.edu/object/3d/figure-dancer:88de08dd-b8ab-470a-b987-ed6fe35def04'},
+ {id:'prisera',druh:'Okřídlená příšera',n:'Klečící okřídlená příšera, Čína, 6. století',t:'Kamenný strážce s křídly. Koho nebo co by na tomhle místě hlídal?',a:'3D sken Smithsonian, National Museum of Asian Art, CC0, barva a velikost upravené',odkaz:'https://3d.si.edu/object/3d/kneeling-winged-monster%3A0dc68216-3651-44c7-99cf-18e5d4d1eb9f'}];
 let prohlizec=0;
 
 // POSLECH: nahrávky patří do složky zvuky/ (mp3). Co je prázdné, to se v aplikaci neukáže.
 const POSLECH={prolog:'',playlist:''}; // prolog:'zvuky/prolog.mp3', playlist: odkaz na Spotify nebo YouTube
 const MISTA={};                        // MISTA.jested='zvuky/jested.mp3'
 const prehravac=(src,n)=>`<h2>${n}</h2><p>Nasaď si sluchátka. Nech si jedno ucho volné, když jdeš u silnice.</p><audio controls preload="none" src="${src}"></audio>`;
-const dilaPro=z=>DILA.filter(d=>!d.misto||d.misto===z.id).sort((a,b)=>!!b.misto-!!a.misto);
+const dilaPro=z=>DILA.filter(d=>d.misto?d.misto===z.id:z.id!=='rumjancevova'&&!(z.id==='textilana'&&d.id==='prisera')).sort((a,b)=>!!b.misto-!!a.misto);
 
 // FOTKY: jen v telefonu, zmenšené na čtverec, každá pod vlastním klíčem. Filtry se počítají po bodech (funguje i ve starším Safari).
 const FK=id=>KEY+'-foto-'+id, FOTO={}, STARA={}, FS=720;
